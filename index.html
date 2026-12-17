@@ -315,7 +315,7 @@
       </div>
 
       <div class="panel rounded-xl px-4 py-2.5 border-gold-400/40 flex flex-wrap items-center gap-2">
-        <span class="text-xs uppercase tracking-wider text-gold-400/90 font-semibold">Вы положили в эту стопку:</span>
+        <span id="b-played-label" class="text-xs uppercase tracking-wider text-gold-400/90 font-semibold">Вы положили в эту стопку:</span>
         <div id="b-my-played-cards" class="flex flex-wrap items-center gap-1.5 text-xs text-parchment-200/60">пока пусто</div>
       </div>
 
@@ -742,7 +742,7 @@
     }
 
     // =========================================================================
-    // ИГРА 1: ВЕРЮ — НЕ ВЕРЮ (LIAR'S BAR: 1 МАСТЬ, ПРОИГРЫШ ПРИ ЛЖИ / ОШИБКЕ)
+    // ИГРА 1: ВЕРЮ — НЕ ВЕРЮ (LIAR'S BAR)
     // =========================================================================
     function initBluff() {
       const deck = createDeck36();
@@ -910,15 +910,23 @@
         ? `${g.players.find(p => p.id === g.lastPlay.playerId)?.name || ''}: ${g.lastPlay.cards.length} шт.`
         : 'Пусто';
 
+      const playedLabel = document.getElementById('b-played-label');
+      playedLabel.textContent = canPeek ? '👁️ Поставленные карты в стопке:' : 'Вы положили в эту стопку:';
+
       const myPlayedEl = document.getElementById('b-my-played-cards');
-      const myHistory = (g.pileHistory || []).filter(e => e.playerId === myId);
-      myPlayedEl.innerHTML = myHistory.length > 0
-        ? myHistory.map(e => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-wood-950/70 border border-gold-500/25">${e.cards.map(c => cardMiniHtml(c)).join('')}</span>`).join('')
+      const shownHistory = canPeek
+        ? (g.pileHistory || [])
+        : (g.pileHistory || []).filter(e => e.playerId === myId);
+
+      myPlayedEl.innerHTML = shownHistory.length > 0
+        ? shownHistory.map(e => {
+            const pName = g.players.find(p => p.id === e.playerId)?.name || '?';
+            const label = canPeek ? `<span class="text-[11px] text-gold-300 font-semibold mr-1">${escapeHtml(pName)}:</span>` : '';
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-wood-950/70 border border-gold-500/25">${label}${e.cards.map(c => cardMiniHtml(c)).join('')}</span>`;
+          }).join('')
         : '<span>пока пусто</span>';
 
-      document.getElementById('b-players-grid').innerHTML = g.players.map((p, idx) => {
-        const showCards = canPeek && p.id !== myId;
-        return `
+      document.getElementById('b-players-grid').innerHTML = g.players.map((p, idx) => `
         <div class="panel rounded-2xl p-3.5 transition ${g.phase === 'play' && idx === g.turnIndex && p.alive ? 'active-turn' : ''} ${!p.alive ? 'opacity-45 grayscale' : ''}">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="text-sm font-semibold truncate">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)} ${p.id === myId ? '<span class="text-[10px] text-gold-400">(вы)</span>' : ''}</div>
@@ -929,12 +937,9 @@
               ? '<span class="text-xs text-red-400 font-semibold">✖ Проиграл</span>'
               : (p.hand.length === 0
                   ? '<span class="text-xs text-emerald-300 font-semibold">Пусто!</span>'
-                  : (showCards
-                      ? p.hand.map(c => cardMiniHtml(c)).join('')
-                      : '<div class="card-back"></div>'.repeat(Math.min(p.hand.length, 4))))}
+                  : '<div class="card-back"></div>'.repeat(Math.min(p.hand.length, 4)))}
           </div>
-        </div>`;
-      }).join('');
+        </div>`).join('');
 
       const revBox = document.getElementById('b-reveal-box');
       if (g.phase === 'reveal' || g.phase === 'gameover') {
