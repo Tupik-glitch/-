@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Таверна — Кости лжеца и Куп</title>
-  <!-- Tailwind CSS -->
+  <title>Старая Таверна — Мини-игры</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Шрифты для атмосферы таверны -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,155 +12,110 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            display: ['Cinzel', 'serif'],
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { display: ['Cinzel', 'serif'], sans: ['Inter', 'sans-serif'] },
           colors: {
-            wood: {
-              950: '#16100b',
-              900: '#1f160f',
-              800: '#2d2117',
-              700: '#3f2e20',
-              600: '#5a432f',
-            },
-            parchment: {
-              100: '#f5ebd6',
-              200: '#e8d7b7',
-              300: '#d7be91',
-            },
-            gold: {
-              400: '#e0b86b',
-              500: '#c99b49',
-              600: '#a67b32',
-            },
-            crimson: {
-              600: '#9e2a2b',
-              700: '#7f1d1d',
-            }
+            wood: { 950: '#16100b', 900: '#1f160f', 800: '#2d2117', 700: '#3f2e20', 600: '#5a432f' },
+            parchment: { 100: '#f5ebd6', 200: '#e8d7b7', 300: '#d7be91' },
+            gold: { 400: '#e0b86b', 500: '#c99b49', 600: '#a67b32' },
+            crimson: { 600: '#9e2a2b', 700: '#7f1d1d' }
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      background: radial-gradient(circle at top, #35261a 0%, #16100b 75%);
-      color: #f5ebd6;
-      min-height: 100vh;
-    }
-    .panel {
-      background: rgba(31, 22, 15, 0.88);
-      border: 1px solid rgba(201, 155, 73, 0.35);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(6px);
-    }
-    .btn-gold {
-      background: linear-gradient(180deg, #dfb86a 0%, #b88a3c 100%);
-      color: #1a120b;
-      font-weight: 700;
-      transition: transform .12s ease, filter .12s ease;
-    }
+    body { background: radial-gradient(circle at top, #35261a 0%, #16100b 75%); color: #f5ebd6; min-height: 100vh; }
+    .panel { background: rgba(31, 22, 15, 0.88); border: 1px solid rgba(201, 155, 73, 0.35); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); }
+    .btn-gold { background: linear-gradient(180deg, #dfb86a 0%, #b88a3c 100%); color: #1a120b; font-weight: 700; transition: transform .12s ease, filter .12s ease; }
     .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-gold:active:not(:disabled) { transform: translateY(0); }
     .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-wood {
-      background: #2f2217;
-      border: 1px solid rgba(201, 155, 73, 0.35);
-      color: #f5ebd6;
-      transition: background .12s ease, border-color .12s ease;
-    }
+    .btn-wood { background: #2f2217; border: 1px solid rgba(201, 155, 73, 0.35); color: #f5ebd6; transition: background .12s ease, border-color .12s ease; }
     .btn-wood:hover:not(:disabled) { background: #3f2e20; border-color: rgba(224, 184, 107, 0.65); }
     .btn-wood:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Кубики */
-    .die {
-      width: 48px;
-      height: 48px;
+    /* Игральная карта */
+    .playing-card {
+      width: 68px;
+      height: 98px;
       border-radius: 10px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      padding: 6px;
-      background: linear-gradient(145deg, #f5ebd6, #d7be91);
-      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.4);
-      position: relative;
-    }
-    .die.sm { width: 34px; height: 34px; padding: 4px; border-radius: 8px; }
-    .die.hidden-die {
-      background: linear-gradient(145deg, #4b3626, #2d2117);
-      border: 1px solid rgba(201,155,73,0.4);
+      background: linear-gradient(145deg, #fbf4e4, #e7d8ba);
+      border: 2px solid #8c6d3f;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5px 6px;
+      user-select: none;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    }
+    .playing-card.clickable { cursor: pointer; }
+    .playing-card.clickable:hover { transform: translateY(-6px); }
+    .playing-card.selected {
+      transform: translateY(-14px);
+      border-color: #e0b86b;
+      box-shadow: 0 10px 20px rgba(224, 184, 107, 0.45);
+    }
+    .playing-card.red { color: #9e2a2b; }
+    .playing-card.black { color: #1c1612; }
+    .card-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #fbf4e4, #e7d8ba);
+      border: 1px solid #8c6d3f;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .card-mini.red { color: #9e2a2b; }
+    .card-mini.black { color: #1c1612; }
+    .card-back {
+      width: 44px;
+      height: 62px;
+      border-radius: 7px;
+      background: repeating-linear-gradient(45deg, #3b2416, #3b2416 6px, #52321e 6px, #52321e 12px);
+      border: 2px solid rgba(201, 155, 73, 0.6);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Карты Русской рулетки */
+    .rr-card {
+      height: 140px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: rgba(224,184,107,0.7);
-      font-weight: 700;
+      gap: 6px;
+      user-select: none;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
     }
-    .die.match {
-      outline: 3px solid #e0b86b;
-      box-shadow: 0 0 14px rgba(224, 184, 107, 0.8);
-      transform: scale(1.06);
-    }
-    .die.joker-match {
-      outline: 3px solid #76c893;
-      box-shadow: 0 0 14px rgba(118, 200, 147, 0.75);
-      transform: scale(1.06);
-    }
-    .pip {
-      width: 8px; height: 8px;
-      border-radius: 9999px;
-      background: #231810;
-      align-self: center;
-      justify-self: center;
-    }
-    .die.sm .pip { width: 5px; height: 5px; }
-    .die.is-one .pip { background: #9e2a2b; width: 10px; height: 10px; }
-    .die.sm.is-one .pip { width: 7px; height: 7px; }
-
-    /* Карты ролей */
-    .role-card {
-      border-radius: 12px;
+    .rr-card.closed {
+      background: repeating-linear-gradient(45deg, #2d2117, #2d2117 10px, #3b2b1e 10px, #3b2b1e 20px);
       border: 2px solid rgba(201, 155, 73, 0.55);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
-      transition: transform .15s ease, opacity .15s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      cursor: pointer;
     }
-    .role-card.role-duke {
-      background: linear-gradient(160deg, #4c1d95 0%, #2e1065 100%);
-      border-color: rgba(224, 184, 107, 0.8);
+    .rr-card.closed:hover:not(:disabled) {
+      transform: translateY(-4px);
+      border-color: #e0b86b;
+      box-shadow: 0 12px 24px rgba(224, 184, 107, 0.3);
     }
-    .role-card.role-assassin {
-      background: linear-gradient(160deg, #3f1014 0%, #140809 100%);
-      border-color: rgba(239, 68, 68, 0.65);
+    .rr-card.closed:disabled { opacity: 0.65; cursor: not-allowed; }
+    .rr-card.safe {
+      background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
+      border: 3px solid #34d399;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
     }
-    .role-card.role-captain {
-      background: linear-gradient(160deg, #1e3a8a 0%, #0f172a 100%);
-      border-color: rgba(96, 165, 250, 0.7);
+    .rr-card.dead {
+      background: linear-gradient(160deg, #7f1d1d 0%, #450a0a 100%);
+      border: 3px solid #ef4444;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
     }
-    .role-card.role-ambassador {
-      background: linear-gradient(160deg, #065f46 0%, #022c22 100%);
-      border-color: rgba(52, 211, 153, 0.7);
-    }
-    .role-card.role-contessa {
-      background: linear-gradient(160deg, #881337 0%, #4c0519 100%);
-      border-color: rgba(251, 113, 133, 0.75);
-    }
-    .role-card.lost {
-      opacity: 0.45;
-      filter: grayscale(0.85);
-      border-style: dashed;
-      border-color: rgba(255,255,255,0.28);
-    }
-    .card-back {
-      background: repeating-linear-gradient(
-        45deg,
-        #2d2117,
-        #2d2117 8px,
-        #3b2b1e 8px,
-        #3b2b1e 16px
-      );
-      border: 2px solid rgba(201, 155, 73, 0.45);
-    }
+
     .custom-scroll::-webkit-scrollbar { width: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 8px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(201,155,73,0.4); border-radius: 8px; }
@@ -176,19 +129,18 @@
         <div class="w-11 h-11 rounded-xl bg-wood-800 border border-gold-500/40 flex items-center justify-center text-2xl shadow-lg">🍺</div>
         <div>
           <h1 class="font-display text-xl sm:text-2xl font-bold text-gold-400 tracking-wide">Старая Таверна</h1>
-          <p class="text-xs sm:text-sm text-parchment-200/75">Кости лжеца и Куп — онлайн (Firebase) и с ботами</p>
+          <p class="text-xs sm:text-sm text-parchment-200/75">Верю — не верю • 21 (Очко) • Русская рулетка</p>
         </div>
       </div>
       <div id="header-room-badge" class="hidden items-center gap-2">
         <span class="px-3 py-1.5 rounded-lg bg-wood-800 border border-gold-500/40 text-xs sm:text-sm">
           Комната: <strong id="badge-code" class="text-gold-400 tracking-widest"></strong>
         </span>
-        <button onclick="copyRoomCode()" class="btn-wood px-2.5 py-1.5 rounded-lg text-xs" title="Скопировать код">Копировать</button>
+        <button onclick="copyRoomCode()" class="btn-wood px-2.5 py-1.5 rounded-lg text-xs">Копировать</button>
         <button onclick="leaveToLobby()" class="btn-wood px-2.5 py-1.5 rounded-lg text-xs text-red-300 border-red-500/30">Выйти</button>
       </div>
     </header>
 
-    <!-- Тост уведомлений -->
     <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-wood-800 border border-gold-400/60 text-parchment-100 text-sm shadow-2xl"></div>
 
     <!-- ЭКРАН 1: ЛОББИ -->
@@ -202,38 +154,36 @@
 
         <div>
           <label class="block text-xs uppercase tracking-wider text-gold-400/90 font-semibold mb-2">Выбор игры</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button id="pick-liars" onclick="selectGame('liars')"
-              class="text-left p-4 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition">
-              <div class="flex items-center gap-2 font-bold text-gold-400 text-base">🎲 Кости лжеца</div>
-              <p class="text-xs text-parchment-200/75 mt-1">По 5 кубиков d6, единицы — джокеры. Делайте ставки или кричите «Не верю!».</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button id="pick-bluff" onclick="selectGameType('bluff')"
+              class="text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition">
+              <div class="font-bold text-gold-400 text-sm">🃏 Верю — не верю</div>
+              <p class="text-[11px] text-parchment-200/75 mt-1">36 карт, под войс в Discord.</p>
             </button>
-            <button id="pick-coup" onclick="selectGame('coup')"
-              class="text-left p-4 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition">
-              <div class="flex items-center gap-2 font-bold text-parchment-100 text-base">🎭 Куп (Переворот)</div>
-              <p class="text-xs text-parchment-200/75 mt-1">2 тайные роли, интриги, блеф, проверки и блокировки действий.</p>
+            <button id="pick-21" onclick="selectGameType('21')"
+              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition">
+              <div class="font-bold text-parchment-100 text-sm">🎯 21 (Очко)</div>
+              <p class="text-[11px] text-parchment-200/75 mt-1">Набери ближе к 21 без перебора.</p>
+            </button>
+            <button id="pick-roulette" onclick="selectGameType('roulette')"
+              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition">
+              <div class="font-bold text-parchment-100 text-sm">☠️ Рулетка</div>
+              <p class="text-[11px] text-parchment-200/75 mt-1">6 карт: 5 кругов и 1 крест.</p>
             </button>
           </div>
         </div>
 
         <div class="pt-1 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="createOnlineRoom()" class="btn-gold py-3 px-4 rounded-xl text-sm sm:text-base shadow-lg">
-              Создать онлайн-комнату
-            </button>
-            <button onclick="startBotGame()" class="btn-wood py-3 px-4 rounded-xl text-sm sm:text-base font-semibold">
-              Быстрый старт с ботами
-            </button>
+            <button onclick="createOnlineRoom()" class="btn-gold py-3 px-4 rounded-xl text-sm sm:text-base shadow-lg">Создать онлайн-комнату</button>
+            <button onclick="startBotGame()" class="btn-wood py-3 px-4 rounded-xl text-sm sm:text-base font-semibold">Быстрый старт с ботами</button>
           </div>
-
           <div class="flex items-center gap-2 pt-2 border-t border-gold-500/20">
             <input id="input-room-code" type="text" maxlength="4" placeholder="Код комнаты (напр. AB12)"
               class="flex-1 uppercase px-4 py-2.5 rounded-xl bg-wood-950 border border-gold-500/35 text-parchment-100 placeholder-parchment-200/40 focus:outline-none focus:border-gold-400" />
-            <button onclick="joinOnlineRoom()" class="btn-wood px-5 py-2.5 rounded-xl font-semibold text-sm">
-              Войти
-            </button>
+            <button onclick="joinOnlineRoom()" class="btn-wood px-5 py-2.5 rounded-xl font-semibold text-sm">Войти</button>
           </div>
-          <div id="lobby-status-box" class="px-3.5 py-2 rounded-xl bg-wood-950/80 border border-gold-500/25 text-xs flex items-center gap-2">
+          <div class="px-3.5 py-2 rounded-xl bg-wood-950/80 border border-gold-500/25 text-xs flex items-center gap-2">
             <span id="lobby-status-dot" class="w-2.5 h-2.5 rounded-full bg-parchment-200/40 shrink-0"></span>
             <span id="lobby-status" class="text-parchment-200/85">Ожидание</span>
           </div>
@@ -248,7 +198,6 @@
           </div>
           <div id="lobby-players-list" class="space-y-2"></div>
         </div>
-
         <div id="host-controls" class="hidden space-y-2 pt-3 border-t border-gold-500/20">
           <button onclick="addBotToRoom()" class="btn-wood w-full py-2.5 rounded-xl text-sm font-semibold">+ Добавить бота</button>
           <button onclick="hostStartGame()" class="btn-gold w-full py-3 rounded-xl text-sm sm:text-base shadow-lg">Начать партию</button>
@@ -259,105 +208,129 @@
       </div>
     </section>
 
-    <!-- ЭКРАН 2: КОСТИ ЛЖЕЦА -->
-    <section id="screen-liars" class="hidden space-y-4">
+    <!-- ЭКРАН 2: ВЕРЮ — НЕ ВЕРЮ -->
+    <section id="screen-bluff" class="hidden space-y-4">
       <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="text-xs text-parchment-200/70">Кости лжеца • Раунд <span id="ld-round">1</span></div>
-          <div id="ld-status-text" class="text-base sm:text-lg font-semibold text-gold-400 mt-0.5">—</div>
+          <div class="text-xs text-parchment-200/70">Верю — не верю • В стопке: <span id="b-pile-count" class="font-bold text-gold-400">0</span> карт</div>
+          <div id="b-status-text" class="text-base sm:text-lg font-semibold text-gold-400 mt-0.5">—</div>
         </div>
         <div class="px-4 py-2 rounded-xl bg-wood-950/80 border border-gold-500/35 text-right">
-          <div class="text-[11px] uppercase tracking-wider text-parchment-200/60">Текущая ставка</div>
-          <div id="ld-bid-value" class="text-sm sm:text-base font-bold text-parchment-100">Нет ставки</div>
+          <div class="text-[11px] uppercase tracking-wider text-parchment-200/60">Последний ход</div>
+          <div id="b-last-play-text" class="text-sm sm:text-base font-bold text-parchment-100">Пусто</div>
         </div>
       </div>
 
-      <div id="ld-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="b-players-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
-      <div class="panel rounded-2xl p-4 sm:p-5">
-        <div id="ld-controls-bet" class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1.5">
-              <button onclick="changeBidQty(-1)" class="btn-wood w-9 h-9 rounded-lg font-bold text-lg">−</button>
-              <input id="ld-qty" type="number" min="1" max="30" value="1"
-                class="w-14 h-9 text-center rounded-lg bg-wood-950 border border-gold-500/35 text-parchment-100 font-bold focus:outline-none focus:border-gold-400" />
-              <button onclick="changeBidQty(1)" class="btn-wood w-9 h-9 rounded-lg font-bold text-lg">+</button>
-            </div>
-            <div id="ld-face-picker" class="flex items-center gap-1.5">
-              <button data-face="2" onclick="setBidFace(2)" class="btn-gold w-10 h-10 rounded-lg font-bold">2</button>
-              <button data-face="3" onclick="setBidFace(3)" class="btn-wood w-10 h-10 rounded-lg font-bold">3</button>
-              <button data-face="4" onclick="setBidFace(4)" class="btn-wood w-10 h-10 rounded-lg font-bold">4</button>
-              <button data-face="5" onclick="setBidFace(5)" class="btn-wood w-10 h-10 rounded-lg font-bold">5</button>
-              <button data-face="6" onclick="setBidFace(6)" class="btn-wood w-10 h-10 rounded-lg font-bold">6</button>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <button id="ld-btn-bid" onclick="submitLiarsBid()" class="btn-gold px-5 py-2.5 rounded-xl text-sm sm:text-base">Поставить</button>
-            <button id="ld-btn-call" onclick="callLiarsBluff()" class="px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-crimson-600 hover:bg-crimson-700 text-white border border-red-400/40 disabled:opacity-45 disabled:cursor-not-allowed">Не верю!</button>
+      <div id="b-reveal-box" class="hidden panel rounded-2xl p-4 border-gold-400/60 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="b-reveal-text" class="text-sm font-semibold text-parchment-100"></div>
+          <div class="flex items-center gap-2">
+            <button id="b-btn-take-loser" onclick="resolveBluffTake('last')" class="btn-wood px-4 py-2 rounded-xl text-xs sm:text-sm border-red-400/50 text-red-200">Отдать стопку ходившему</button>
+            <button id="b-btn-take-caller" onclick="resolveBluffTake('caller')" class="btn-wood px-4 py-2 rounded-xl text-xs sm:text-sm border-gold-400/50">Забрать себе</button>
+            <button id="b-btn-restart" onclick="restartCurrentGame()" class="hidden btn-gold px-5 py-2.5 rounded-xl text-sm">Сыграть снова</button>
           </div>
         </div>
+        <div id="b-reveal-cards" class="flex flex-wrap gap-2"></div>
+      </div>
 
-        <div id="ld-controls-reveal" class="hidden flex flex-wrap items-center justify-between gap-3">
-          <div id="ld-reveal-summary" class="text-sm text-parchment-100 font-medium"></div>
-          <div class="flex items-center gap-2">
-            <button id="ld-btn-next" onclick="nextLiarsRound()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">Следующий раунд</button>
-            <button id="ld-btn-restart" onclick="restartCurrentGame()" class="hidden btn-gold px-5 py-2.5 rounded-xl text-sm">Сыграть снова</button>
-          </div>
+      <!-- Постоянное окошко: какие карты я положил в эту стопку -->
+      <div class="panel rounded-xl px-4 py-2.5 border-gold-400/40 flex flex-wrap items-center gap-2">
+        <span class="text-xs uppercase tracking-wider text-gold-400/90 font-semibold">Вы положили в эту стопку:</span>
+        <div id="b-my-played-cards" class="flex flex-wrap items-center gap-1.5 text-xs text-parchment-200/60">пока пусто</div>
+      </div>
+
+      <div class="panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-semibold text-gold-400">Ваша рука (<span id="b-my-count">0</span>)</div>
+          <div class="text-xs text-parchment-200/70">Выбрано карт: <span id="b-selected-count" class="font-bold text-gold-400">0</span></div>
+        </div>
+        <div id="b-my-hand" class="flex flex-wrap gap-2 min-h-[108px] items-end pt-3"></div>
+        <div class="pt-3 border-t border-gold-500/20 flex flex-wrap items-center justify-center sm:justify-end gap-3">
+          <button id="b-btn-play" onclick="playBluffCards()" class="btn-gold px-6 py-3 rounded-xl text-sm sm:text-base shadow-lg">Положить</button>
+          <button id="b-btn-believe" onclick="callBluffBelieve()" class="btn-wood px-6 py-3 rounded-xl text-sm sm:text-base font-semibold">Верю</button>
+          <button id="b-btn-doubt" onclick="callBluffDoubt()" class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-crimson-600 hover:bg-crimson-700 text-white border border-red-400/40 disabled:opacity-45 disabled:cursor-not-allowed">Не верю!</button>
         </div>
       </div>
 
       <div class="panel rounded-2xl p-4">
         <div class="text-xs uppercase tracking-wider text-gold-400/80 font-semibold mb-2">Ход партии</div>
-        <div id="ld-log" class="custom-scroll max-h-36 overflow-y-auto space-y-1 text-xs sm:text-sm text-parchment-200/85"></div>
+        <div id="b-log" class="custom-scroll max-h-32 overflow-y-auto space-y-1 text-xs sm:text-sm text-parchment-200/85"></div>
       </div>
     </section>
 
-    <!-- ЭКРАН 3: КУП (ПЕРЕВОРОТ) -->
-    <section id="screen-coup" class="hidden space-y-4">
+    <!-- ЭКРАН 3: 21 (ОЧКО) -->
+    <section id="screen-21" class="hidden space-y-4">
       <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="text-xs text-parchment-200/70">Куп (Переворот) • В колоде: <span id="coup-deck-count">0</span> карт</div>
-          <div id="coup-status-text" class="text-base sm:text-lg font-semibold text-gold-400 mt-0.5">—</div>
+          <div class="text-xs text-parchment-200/70">21 (Очко) • В колоде: <span id="t21-deck-count" class="font-bold text-gold-400">0</span> карт</div>
+          <div id="t21-status-text" class="text-base sm:text-lg font-semibold text-gold-400 mt-0.5">—</div>
         </div>
-        <div class="text-xs text-parchment-200/70 flex flex-wrap gap-2">
-          <span class="px-2 py-1 rounded bg-purple-950/80 border border-gold-400/40">👑 Герцог: +3 / блок ИП</span>
-          <span class="px-2 py-1 rounded bg-red-950/80 border border-red-400/40">🗡️ Убийца: −3 убить</span>
-          <span class="px-2 py-1 rounded bg-blue-950/80 border border-blue-400/40">⚓ Капитан: кража 2 / блок</span>
-          <span class="px-2 py-1 rounded bg-emerald-950/80 border border-emerald-400/40">📜 Посол: обмен / блок</span>
-          <span class="px-2 py-1 rounded bg-rose-950/80 border border-rose-400/40">🛡️ Графиня: блок Убийцы</span>
-        </div>
+        <div class="text-xs text-parchment-200/70">В=2 • Д=3 • К=4 • Т=11</div>
       </div>
 
-      <div id="coup-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="t21-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
-      <div id="coup-action-panel" class="panel rounded-2xl p-4 sm:p-5 space-y-3">
-        <div id="coup-phase-title" class="text-sm font-semibold text-gold-400"></div>
-        <div id="coup-phase-controls" class="flex flex-wrap gap-2.5"></div>
+      <div class="panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div id="t21-result-text" class="text-sm sm:text-base font-semibold text-parchment-100">Набирайте карты, не превышая 21</div>
+        <div class="flex items-center gap-3">
+          <button id="t21-btn-hit" onclick="sendAction({ game: '21', type: 'hit' })" class="btn-gold px-6 py-3 rounded-xl text-sm sm:text-base">Ещё карту</button>
+          <button id="t21-btn-stand" onclick="sendAction({ game: '21', type: 'stand' })" class="btn-wood px-6 py-3 rounded-xl text-sm sm:text-base font-semibold">Хватит</button>
+          <button id="t21-btn-restart" onclick="restartCurrentGame()" class="hidden btn-gold px-6 py-3 rounded-xl text-sm sm:text-base">Новый раунд</button>
+        </div>
       </div>
 
       <div class="panel rounded-2xl p-4">
-        <div class="text-xs uppercase tracking-wider text-gold-400/80 font-semibold mb-2">События при дворе</div>
-        <div id="coup-log" class="custom-scroll max-h-40 overflow-y-auto space-y-1 text-xs sm:text-sm text-parchment-200/85"></div>
+        <div class="text-xs uppercase tracking-wider text-gold-400/80 font-semibold mb-2">Ход партии</div>
+        <div id="t21-log" class="custom-scroll max-h-32 overflow-y-auto space-y-1 text-xs sm:text-sm text-parchment-200/85"></div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4: РУССКАЯ РУЛЕТКА (6 КАРТ: 5 КРУГОВ, 1 КРАСНЫЙ КРЕСТ) -->
+    <section id="screen-roulette" class="hidden space-y-4">
+      <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-parchment-200/70">Русская рулетка • Барабан #<span id="rr-round">1</span></div>
+          <div id="rr-status-text" class="text-base sm:text-lg font-semibold text-gold-400 mt-0.5">—</div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 font-semibold">◯ Выжил: 5</span>
+          <span class="px-2.5 py-1 rounded-lg bg-red-950/80 border border-red-400/40 text-red-300 font-semibold">✖ Крест: 1</span>
+        </div>
+      </div>
+
+      <div id="rr-players-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+      <!-- 6 карт -->
+      <div class="panel rounded-2xl p-5 sm:p-6">
+        <div id="rr-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <button id="rr-btn-next" onclick="sendAction({ game: 'roulette', type: 'nextDrum' })" class="hidden btn-gold px-6 py-3 rounded-xl text-sm sm:text-base">Зарядить новый барабан</button>
+          <button id="rr-btn-restart" onclick="restartCurrentGame()" class="hidden btn-gold px-6 py-3 rounded-xl text-sm sm:text-base">Сыграть снова</button>
+        </div>
+      </div>
+
+      <div class="panel rounded-2xl p-4">
+        <div class="text-xs uppercase tracking-wider text-gold-400/80 font-semibold mb-2">События</div>
+        <div id="rr-log" class="custom-scroll max-h-32 overflow-y-auto space-y-1 text-xs sm:text-sm text-parchment-200/85"></div>
       </div>
     </section>
   </div>
 
   <script>
-    // =========================================================================
-    // НАСТРОЙКИ FIREBASE REALTIME DATABASE
-    // =========================================================================
     const FIREBASE_DB_URL = 'https://tavern-game-9bf58-default-rtdb.europe-west1.firebasedatabase.app';
-
     const BOT_NAMES = ['Трактирщик', 'Сэр Брен', 'Лиса Мира', 'Купец Гром', 'Бард Олвин'];
-    const ROLES = {
-      duke: { id: 'duke', name: 'Герцог', icon: '👑', desc: 'Налог +3 • Блок ИП' },
-      assassin: { id: 'assassin', name: 'Убийца', icon: '🗡️', desc: '3 монеты: убить' },
-      captain: { id: 'captain', name: 'Капитан', icon: '⚓', desc: 'Кража 2 • Блок' },
-      ambassador: { id: 'ambassador', name: 'Посол', icon: '📜', desc: 'Обмен • Блок' },
-      contessa: { id: 'contessa', name: 'Графиня', icon: '🛡️', desc: 'Блок Убийцы' }
-    };
+    const RANKS = ['6', '7', '8', '9', '10', 'В', 'Д', 'К', 'Т'];
+    const CARD_VAL_21 = { '6': 6, '7': 7, '8': 8, '9': 9, '10': 10, 'В': 2, 'Д': 3, 'К': 4, 'Т': 11 };
+    const SUITS = [
+      { sym: '♠', red: false },
+      { sym: '♣', red: false },
+      { sym: '♥', red: true },
+      { sym: '♦', red: true },
+    ];
 
-    let selectedGame = 'liars';
+    let selectedGameType = 'bluff';
     let myId = 'p-' + Math.random().toString(36).slice(2, 10);
     let myName = 'Путник';
     let isHost = true;
@@ -367,82 +340,66 @@
     let botTimer = null;
     let pollTimer = null;
     let lastStateJson = '';
+    let selectedIndices = [];
 
-    let state = {
-      screen: 'lobby',
-      game: 'liars',
-      liars: null,
-      coup: null,
-    };
+    let state = { screen: 'lobby', gameType: 'bluff', bluff: null, t21: null, roulette: null };
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function setLobbyStatus(text, type = 'idle') {
       const el = document.getElementById('lobby-status');
       const dot = document.getElementById('lobby-status-dot');
-      if (!el || !dot) return;
       el.textContent = text;
       const styles = {
-        idle: { text: 'text-xs text-parchment-200/80', dot: 'w-2.5 h-2.5 rounded-full bg-parchment-200/40 shrink-0' },
-        loading: { text: 'text-xs text-gold-400', dot: 'w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse shrink-0' },
-        ok: { text: 'text-xs text-emerald-300 font-medium', dot: 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0' },
-        error: { text: 'text-xs text-red-400 font-semibold', dot: 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0' }
+        idle: { t: 'text-xs text-parchment-200/80', d: 'w-2.5 h-2.5 rounded-full bg-parchment-200/40 shrink-0' },
+        loading: { t: 'text-xs text-gold-400', d: 'w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse shrink-0' },
+        ok: { t: 'text-xs text-emerald-300 font-medium', d: 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0' },
+        error: { t: 'text-xs text-red-400 font-semibold', d: 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0' }
       };
       const s = styles[type] || styles.idle;
-      el.className = s.text;
-      dot.className = s.dot;
+      el.className = s.t;
+      dot.className = s.d;
     }
 
     function genCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+      return Array.from({ length: 4 }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
     }
 
     function getMyName() {
-      const v = document.getElementById('input-name').value.trim();
-      return v || 'Путник ' + Math.floor(10 + Math.random() * 89);
+      return document.getElementById('input-name').value.trim() || ('Путник ' + Math.floor(10 + Math.random() * 89));
     }
 
-    function selectGame(game) {
-      selectedGame = game;
-      const pL = document.getElementById('pick-liars');
-      const pC = document.getElementById('pick-coup');
-      if (game === 'liars') {
-        pL.className = 'text-left p-4 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition';
-        pL.querySelector('div').className = 'flex items-center gap-2 font-bold text-gold-400 text-base';
-        pC.className = 'text-left p-4 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition';
-        pC.querySelector('div').className = 'flex items-center gap-2 font-bold text-parchment-100 text-base';
-      } else {
-        pC.className = 'text-left p-4 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition';
-        pC.querySelector('div').className = 'flex items-center gap-2 font-bold text-gold-400 text-base';
-        pL.className = 'text-left p-4 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition';
-        pL.querySelector('div').className = 'flex items-center gap-2 font-bold text-parchment-100 text-base';
-      }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function selectGameType(type) {
+      selectedGameType = type;
+      ['bluff', '21', 'roulette'].forEach(t => {
+        const btn = document.getElementById('pick-' + t);
+        const active = t === type;
+        btn.className = active
+          ? 'text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition'
+          : 'text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition';
+        btn.querySelector('div').className = active
+          ? 'font-bold text-gold-400 text-sm'
+          : 'font-bold text-parchment-100 text-sm';
+      });
       if (isHost && isOnline) {
-        state.game = game;
+        state.gameType = type;
         broadcastState();
       }
     }
 
     async function copyRoomCode() {
-      try {
-        await navigator.clipboard.writeText(roomCode);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = roomCode;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
+      try { await navigator.clipboard.writeText(roomCode); } catch {}
       showToast('Код комнаты скопирован: ' + roomCode);
     }
 
@@ -455,48 +412,21 @@
       roomCode = '';
       lobbyPlayers = [];
       lastStateJson = '';
-      state = { screen: 'lobby', game: selectedGame, liars: null, coup: null };
+      selectedIndices = [];
+      state = { screen: 'lobby', gameType: selectedGameType, bluff: null, t21: null, roulette: null };
       document.getElementById('header-room-badge').classList.add('hidden');
       setLobbyStatus('Ожидание', 'idle');
       renderAll();
     }
 
     // =========================================================================
-    // FIREBASE REST API (ОНЛАЙН-СИНХРОНИЗАЦИЯ)
+    // FIREBASE REST API
     // =========================================================================
-    function roomUrl(path = '') {
-      return `${FIREBASE_DB_URL}/rooms/${roomCode}${path}.json`;
-    }
-
-    async function fbGet(path = '') {
-      const res = await fetch(roomUrl(path));
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }
-
-    async function fbPut(path, data) {
-      const res = await fetch(roomUrl(path), {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }
-
-    async function fbPost(path, data) {
-      const res = await fetch(roomUrl(path), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }
-
-    async function fbDelete(path) {
-      await fetch(roomUrl(path), { method: 'DELETE' });
-    }
+    function roomUrl(path = '') { return `${FIREBASE_DB_URL}/rooms/${roomCode}${path}.json`; }
+    async function fbGet(path = '') { const r = await fetch(roomUrl(path)); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+    async function fbPut(path, data) { const r = await fetch(roomUrl(path), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+    async function fbPost(path, data) { const r = await fetch(roomUrl(path), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+    async function fbDelete(path) { await fetch(roomUrl(path), { method: 'DELETE' }); }
 
     async function createOnlineRoom() {
       myName = getMyName();
@@ -505,15 +435,10 @@
       isOnline = true;
       isHost = true;
       lobbyPlayers = [{ id: myId, name: myName, isBot: false, isHost: true }];
-      state = { screen: 'lobby', game: selectedGame, liars: null, coup: null };
-
+      state = { screen: 'lobby', gameType: selectedGameType, bluff: null, t21: null, roulette: null };
       setLobbyStatus(`Создание комнаты ${roomCode}...`, 'loading');
       try {
-        await fbPut('', {
-          lobbyPlayers,
-          state,
-          updatedAt: Date.now()
-        });
+        await fbPut('', { lobbyPlayers, state, updatedAt: Date.now() });
         document.getElementById('header-room-badge').classList.remove('hidden');
         document.getElementById('header-room-badge').classList.add('flex');
         document.getElementById('badge-code').textContent = roomCode;
@@ -530,7 +455,6 @@
       myName = getMyName();
       const code = document.getElementById('input-room-code').value.trim().toUpperCase();
       if (!code || code.length !== 4) return showToast('Введите 4-значный код комнаты');
-
       clearInterval(pollTimer);
       roomCode = code;
       setLobbyStatus(`Подключение к комнате ${code}...`, 'loading');
@@ -543,15 +467,13 @@
         isOnline = true;
         isHost = false;
         await fbPost('/actions', { type: 'join', actorId: myId, name: myName, ts: Date.now() });
-
         lobbyPlayers = data.lobbyPlayers || [];
         state = data.state || state;
         lastStateJson = JSON.stringify({ lobbyPlayers, state });
-
         document.getElementById('header-room-badge').classList.remove('hidden');
         document.getElementById('header-room-badge').classList.add('flex');
         document.getElementById('badge-code').textContent = roomCode;
-        setLobbyStatus(`Подключено к комнате ${code}! Ожидание старта.`, 'ok');
+        setLobbyStatus(`Подключено к комнате ${code}!`, 'ok');
         renderAll();
         startGuestPolling();
       } catch (err) {
@@ -567,24 +489,22 @@
         try {
           const actions = await fbGet('/actions');
           if (actions && typeof actions === 'object') {
-            const keys = Object.keys(actions);
-            for (const k of keys) {
+            for (const k of Object.keys(actions)) {
               const act = actions[k];
               await fbDelete('/actions/' + k);
               if (act.type === 'join') {
                 if (!lobbyPlayers.find(p => p.id === act.actorId)) {
                   lobbyPlayers.push({ id: act.actorId, name: act.name || 'Путник', isBot: false, isHost: false });
                 }
-                setLobbyStatus(`Комната создана: ${roomCode} — игроков: ${lobbyPlayers.length}`, 'ok');
-                broadcastLobby();
+                setLobbyStatus(`Комната ${roomCode} — игроков: ${lobbyPlayers.length}`, 'ok');
+                broadcastState();
+                renderAll();
               } else if (act.type === 'action') {
-                handlePlayerAction(act.actorId, act.payload);
+                handleAction(act.actorId, act.payload);
               }
             }
           }
-        } catch (e) {
-          // тихо повторяем на следующем тике
-        }
+        } catch {}
       }, 650);
     }
 
@@ -601,18 +521,10 @@
             lastStateJson = json;
             lobbyPlayers = next.lobbyPlayers;
             state = next.state;
-            setLobbyStatus(`Подключено к комнате ${roomCode} • Игроков: ${lobbyPlayers.length}`, 'ok');
             renderAll();
           }
-        } catch (e) {
-          // тихо повторяем
-        }
+        } catch {}
       }, 650);
-    }
-
-    function broadcastLobby() {
-      broadcastState();
-      renderAll();
     }
 
     function broadcastState() {
@@ -623,21 +535,16 @@
     }
 
     function sendAction(payload) {
-      if (isHost) {
-        handlePlayerAction(myId, payload);
-      } else if (isOnline) {
-        fbPost('/actions', { type: 'action', actorId: myId, payload, ts: Date.now() }).catch(() => {
-          showToast('Ошибка отправки хода');
-        });
-      }
+      if (isHost) handleAction(myId, payload);
+      else if (isOnline) fbPost('/actions', { type: 'action', actorId: myId, payload, ts: Date.now() }).catch(() => showToast('Ошибка отправки хода'));
     }
 
     function addBotToRoom() {
-      if (lobbyPlayers.length >= 6) return showToast('Максимум 6 игроков за столом');
+      if (lobbyPlayers.length >= 6) return showToast('Максимум 6 игроков');
       const used = lobbyPlayers.map(p => p.name);
       const name = BOT_NAMES.find(n => !used.includes(n)) || ('Бот ' + lobbyPlayers.length);
       lobbyPlayers.push({ id: 'bot-' + Math.random().toString(36).slice(2, 7), name, isBot: true, isHost: false });
-      broadcastLobby();
+      broadcastState();
       renderAll();
     }
 
@@ -651,345 +558,42 @@
         { id: 'bot-1', name: BOT_NAMES[0], isBot: true, isHost: false },
         { id: 'bot-2', name: BOT_NAMES[1], isBot: true, isHost: false },
       ];
-      state.game = selectedGame;
       hostStartGame();
     }
 
     function hostStartGame() {
-      if (lobbyPlayers.length < 2) {
-        showToast('Нужно минимум 2 игрока (можно добавить бота)');
-        return;
-      }
-      state.game = selectedGame;
-      if (selectedGame === 'liars') {
-        initLiarsGame();
-      } else {
-        initCoupGame();
-      }
+      if (lobbyPlayers.length < 2) return showToast('Нужно минимум 2 игрока');
+      state.gameType = selectedGameType;
+      if (selectedGameType === 'bluff') initBluff();
+      if (selectedGameType === '21') init21();
+      if (selectedGameType === 'roulette') initRoulette();
       broadcastState();
       renderAll();
     }
 
     function restartCurrentGame() {
       if (!isHost) return;
-      if (state.game === 'liars') initLiarsGame();
-      else initCoupGame();
+      if (state.gameType === 'bluff') initBluff();
+      if (state.gameType === '21') init21();
+      if (state.gameType === 'roulette') initRoulette();
       broadcastState();
       renderAll();
     }
 
-    function handlePlayerAction(actorId, payload) {
-      if (payload.game === 'liars') handleLiarsAction(actorId, payload);
-      if (payload.game === 'coup') handleCoupAction(actorId, payload);
+    function handleAction(actorId, payload) {
+      if (payload.game === 'bluff') handleBluffAction(actorId, payload);
+      if (payload.game === '21') handle21Action(actorId, payload);
+      if (payload.game === 'roulette') handleRouletteAction(actorId, payload);
     }
 
     // =========================================================================
-    // РЕНДЕРИНГ ОБЩЕГО ИНТЕРФЕЙСА
+    // ОБЩИЕ УТИЛИТЫ КАРТ
     // =========================================================================
-    function renderAll() {
-      document.getElementById('screen-lobby').classList.toggle('hidden', state.screen !== 'lobby');
-      document.getElementById('screen-liars').classList.toggle('hidden', state.screen !== 'liars');
-      document.getElementById('screen-coup').classList.toggle('hidden', state.screen !== 'coup');
-
-      if (state.screen === 'lobby') renderLobby();
-      if (state.screen === 'liars' && state.liars) renderLiars();
-      if (state.screen === 'coup' && state.coup) renderCoup();
-    }
-
-    function renderLobby() {
-      document.getElementById('lobby-players-count').textContent = `${lobbyPlayers.length} игр.`;
-      const list = document.getElementById('lobby-players-list');
-      if (lobbyPlayers.length === 0) {
-        list.innerHTML = `<div class="text-sm text-parchment-200/60 italic py-6 text-center border border-dashed border-gold-500/25 rounded-xl">Создайте комнату или начните игру с ботами</div>`;
-      } else {
-        list.innerHTML = lobbyPlayers.map(p => `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-wood-950/70 border border-gold-500/25">
-            <span class="font-medium text-parchment-100">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)}</span>
-            <span class="text-xs text-gold-400/80">${p.isHost ? 'Хост' : (p.isBot ? 'Бот' : 'Игрок')}</span>
-          </div>
-        `).join('');
-      }
-      document.getElementById('host-controls').classList.toggle('hidden', !(isHost && lobbyPlayers.length > 0));
-      document.getElementById('guest-controls').classList.toggle('hidden', !(!isHost && isOnline));
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
-    }
-
-    // =========================================================================
-    // ИГРА 1: КОСТИ ЛЖЕЦА (LIAR'S DICE)
-    // =========================================================================
-    function initLiarsGame() {
-      state.screen = 'liars';
-      state.liars = {
-        round: 1,
-        players: lobbyPlayers.map(p => ({
-          id: p.id, name: p.name, isBot: p.isBot, diceCount: 5, dice: []
-        })),
-        turnIndex: 0,
-        bid: null,
-        phase: 'playing',
-        revealInfo: null,
-        log: ['Партия началась! У всех по 5 кубиков. Единицы (1) — джокеры.'],
-        winnerId: null
-      };
-      rollLiarsDice();
-      scheduleLiarsBotIfNeeded();
-    }
-
-    function rollLiarsDice() {
-      const g = state.liars;
-      g.players.forEach(p => {
-        p.dice = [];
-        for (let i = 0; i < p.diceCount; i++) {
-          p.dice.push(1 + Math.floor(Math.random() * 6));
-        }
-        p.dice.sort((a, b) => a - b);
-      });
-    }
-
-    function liarsNextAlive(fromIdx) {
-      const g = state.liars;
-      for (let i = 1; i <= g.players.length; i++) {
-        const idx = (fromIdx + i) % g.players.length;
-        if (g.players[idx].diceCount > 0) return idx;
-      }
-      return fromIdx;
-    }
-
-    let uiBidFace = 2;
-    function setBidFace(f) {
-      uiBidFace = f;
-      document.querySelectorAll('#ld-face-picker button').forEach(btn => {
-        const active = Number(btn.dataset.face) === f;
-        btn.className = active
-          ? 'btn-gold w-10 h-10 rounded-lg font-bold'
-          : 'btn-wood w-10 h-10 rounded-lg font-bold';
-      });
-    }
-
-    function changeBidQty(delta) {
-      const inp = document.getElementById('ld-qty');
-      const v = Math.max(1, Math.min(30, Number(inp.value) + delta));
-      inp.value = v;
-    }
-
-    function isBidHigher(newQty, newFace, cur) {
-      if (!cur) return newQty >= 1 && newFace >= 2 && newFace <= 6;
-      if (newQty > cur.qty) return true;
-      if (newQty === cur.qty && newFace > cur.face) return true;
-      return false;
-    }
-
-    function submitLiarsBid() {
-      const qty = Number(document.getElementById('ld-qty').value);
-      const face = uiBidFace;
-      sendAction({ game: 'liars', type: 'bid', qty, face });
-    }
-
-    function callLiarsBluff() {
-      sendAction({ game: 'liars', type: 'call' });
-    }
-
-    function nextLiarsRound() {
-      sendAction({ game: 'liars', type: 'nextRound' });
-    }
-
-    function handleLiarsAction(actorId, payload) {
-      const g = state.liars;
-      if (!g) return;
-      const curPlayer = g.players[g.turnIndex];
-
-      if (payload.type === 'bid' && g.phase === 'playing') {
-        if (curPlayer.id !== actorId) return;
-        if (!isBidHigher(payload.qty, payload.face, g.bid)) {
-          if (actorId === myId) showToast('Ставка должна быть выше предыдущей!');
-          return;
-        }
-        g.bid = { qty: payload.qty, face: payload.face, playerId: actorId };
-        g.log.unshift(`${curPlayer.name} ставит: ${payload.qty} × [${payload.face}]`);
-        g.turnIndex = liarsNextAlive(g.turnIndex);
-        broadcastState();
-        renderAll();
-        scheduleLiarsBotIfNeeded();
-      }
-
-      if (payload.type === 'call' && g.phase === 'playing') {
-        if (curPlayer.id !== actorId || !g.bid) return;
-        const bidder = g.players.find(p => p.id === g.bid.playerId);
-        let matches = 0;
-        g.players.forEach(p => {
-          p.dice.forEach(d => {
-            if (d === g.bid.face || d === 1) matches++;
-          });
-        });
-        const callerWins = matches < g.bid.qty;
-        const loser = callerWins ? bidder : curPlayer;
-        loser.diceCount = Math.max(0, loser.diceCount - 1);
-
-        const text = callerWins
-          ? `${curPlayer.name} прав! На столе ${matches} из ${g.bid.qty} [${g.bid.face}]. ${bidder.name} теряет кубик.`
-          : `${curPlayer.name} ошибся! На столе ${matches} из ${g.bid.qty} [${g.bid.face}]. ${curPlayer.name} теряет кубик.`;
-
-        g.log.unshift(`❗ Вскрытие! ${text}`);
-        g.phase = 'reveal';
-        g.revealInfo = { text, loserId: loser.id, bidFace: g.bid.face, totalMatches: matches };
-
-        const alive = g.players.filter(p => p.diceCount > 0);
-        if (alive.length <= 1) {
-          g.phase = 'gameover';
-          g.winnerId = alive[0]?.id || null;
-          g.log.unshift(`🏆 Победитель партии: ${alive[0]?.name || '—'}!`);
-        } else {
-          g.turnIndex = g.players.findIndex(p => p.id === loser.id);
-          if (g.players[g.turnIndex].diceCount === 0) g.turnIndex = liarsNextAlive(g.turnIndex);
-        }
-        broadcastState();
-        renderAll();
-      }
-
-      if (payload.type === 'nextRound' && g.phase === 'reveal') {
-        g.round++;
-        g.bid = null;
-        g.revealInfo = null;
-        g.phase = 'playing';
-        rollLiarsDice();
-        g.log.unshift(`— Раунд ${g.round} —`);
-        broadcastState();
-        renderAll();
-        scheduleLiarsBotIfNeeded();
-      }
-    }
-
-    function scheduleLiarsBotIfNeeded() {
-      if (!isHost || !state.liars || state.liars.phase !== 'playing') return;
-      const p = state.liars.players[state.liars.turnIndex];
-      if (!p || !p.isBot) return;
-      clearTimeout(botTimer);
-      botTimer = setTimeout(() => {
-        const g = state.liars;
-        const totalDice = g.players.reduce((s, pl) => s + pl.diceCount, 0);
-        if (!g.bid) {
-          const counts = {};
-          p.dice.forEach(d => { if (d !== 1) counts[d] = (counts[d] || 0) + 1; });
-          let bestFace = 2, bestCnt = 0;
-          for (let f = 2; f <= 6; f++) {
-            if ((counts[f] || 0) >= bestCnt) { bestCnt = counts[f] || 0; bestFace = f; }
-          }
-          handleLiarsAction(p.id, { type: 'bid', qty: Math.max(1, Math.round(totalDice / 4)), face: bestFace });
-          return;
-        }
-        const expected = totalDice / 3;
-        const callChance = g.bid.qty > expected + 1.2 ? 0.72 : (g.bid.qty > expected ? 0.35 : 0.12);
-        if (Math.random() < callChance) {
-          handleLiarsAction(p.id, { type: 'call' });
-        } else {
-          let qty = g.bid.qty;
-          let face = g.bid.face + 1;
-          if (face > 6) { qty++; face = 2; }
-          handleLiarsAction(p.id, { type: 'bid', qty, face });
-        }
-      }, 950);
-    }
-
-    function dieHtml(val, opts = {}) {
-      const { small = false, hidden = false, matchFace = null } = opts;
-      if (hidden) {
-        return `<div class="die ${small ? 'sm' : ''} hidden-die">?</div>`;
-      }
-      const pipMap = {
-        1: [4],
-        2: [0, 8],
-        3: [0, 4, 8],
-        4: [0, 2, 6, 8],
-        5: [0, 2, 4, 6, 8],
-        6: [0, 2, 3, 5, 6, 8]
-      };
-      const cells = Array.from({ length: 9 }, (_, i) =>
-        pipMap[val].includes(i) ? `<span class="pip"></span>` : `<span></span>`
-      ).join('');
-      let cls = `die ${small ? 'sm' : ''} ${val === 1 ? 'is-one' : ''}`;
-      if (matchFace !== null) {
-        if (val === matchFace) cls += ' match';
-        else if (val === 1) cls += ' joker-match';
-      }
-      return `<div class="${cls}">${cells}</div>`;
-    }
-
-    function renderLiars() {
-      const g = state.liars;
-      document.getElementById('ld-round').textContent = g.round;
-      const curPlayer = g.players[g.turnIndex];
-      const isMyTurn = g.phase === 'playing' && curPlayer.id === myId;
-
-      if (g.phase === 'gameover') {
-        const w = g.players.find(p => p.id === g.winnerId);
-        document.getElementById('ld-status-text').textContent = `🏆 Победил: ${w ? w.name : '—'}`;
-      } else if (g.phase === 'reveal') {
-        document.getElementById('ld-status-text').textContent = 'Вскрытие кубиков!';
-      } else {
-        document.getElementById('ld-status-text').textContent = isMyTurn ? 'Ваш ход!' : `Ходит: ${curPlayer.name}`;
-      }
-
-      const bidVal = document.getElementById('ld-bid-value');
-      if (g.bid) {
-        const bp = g.players.find(p => p.id === g.bid.playerId);
-        bidVal.innerHTML = `<span class="text-gold-400">${g.bid.qty} × [${g.bid.face}]</span> <span class="block text-[11px] text-parchment-200/70 font-normal">от ${escapeHtml(bp?.name || '')}</span>`;
-      } else {
-        bidVal.textContent = 'Нет ставки';
-      }
-
-      const grid = document.getElementById('ld-players-grid');
-      grid.innerHTML = g.players.map((p, idx) => {
-        const active = g.phase === 'playing' && idx === g.turnIndex;
-        const showDice = p.id === myId || g.phase !== 'playing';
-        const matchFace = g.phase !== 'playing' && g.revealInfo ? g.revealInfo.bidFace : null;
-        return `
-          <div class="panel rounded-2xl p-4 transition ${active ? 'ring-2 ring-gold-400' : ''} ${p.diceCount === 0 ? 'opacity-45' : ''}">
-            <div class="flex items-center justify-between mb-3">
-              <div class="font-semibold text-parchment-100 flex items-center gap-1.5">
-                <span>${p.isBot ? '🤖' : '🧑'}</span>
-                <span>${escapeHtml(p.name)}</span>
-                ${p.id === myId ? '<span class="text-[11px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-400">вы</span>' : ''}
-              </div>
-              <span class="text-xs text-parchment-200/70">${p.diceCount} куб.</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${p.diceCount === 0
-                ? '<span class="text-xs text-red-300 italic">Выбыл</span>'
-                : p.dice.map(d => dieHtml(d, { small: p.id !== myId, hidden: !showDice, matchFace })).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const betBox = document.getElementById('ld-controls-bet');
-      const revBox = document.getElementById('ld-controls-reveal');
-      if (g.phase === 'playing') {
-        betBox.classList.remove('hidden');
-        revBox.classList.add('hidden');
-        document.getElementById('ld-btn-bid').disabled = !isMyTurn;
-        document.getElementById('ld-btn-call').disabled = !(isMyTurn && g.bid);
-        setBidFace(uiBidFace);
-      } else {
-        betBox.classList.add('hidden');
-        revBox.classList.remove('hidden');
-        document.getElementById('ld-reveal-summary').textContent = g.revealInfo?.text || '';
-        document.getElementById('ld-btn-next').classList.toggle('hidden', g.phase !== 'reveal');
-        document.getElementById('ld-btn-next').disabled = !isHost && isOnline;
-        document.getElementById('ld-btn-restart').classList.toggle('hidden', g.phase !== 'gameover' || !isHost);
-      }
-
-      document.getElementById('ld-log').innerHTML = g.log.slice(0, 12).map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
-    }
-
-    // =========================================================================
-    // ИГРА 2: КУП (ПЕРЕВОРОТ)
-    // =========================================================================
-    function createCoupDeck() {
+    function createDeck36() {
       const deck = [];
-      Object.keys(ROLES).forEach(r => { deck.push(r, r, r); });
+      for (const rank of RANKS) {
+        for (const s of SUITS) deck.push({ rank, suit: s.sym, red: s.red });
+      }
       for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -997,520 +601,482 @@
       return deck;
     }
 
-    function initCoupGame() {
-      state.screen = 'coup';
-      const deck = createCoupDeck();
-      const players = lobbyPlayers.map(p => ({
-        id: p.id, name: p.name, isBot: p.isBot, coins: 2,
-        cards: [
-          { role: deck.pop(), alive: true },
-          { role: deck.pop(), alive: true }
-        ]
-      }));
-      state.coup = {
-        deck,
-        players,
-        turnIndex: 0,
-        phase: 'action',
-        pending: null,
-        loseForId: null,
-        afterLose: null,
-        log: ['Интрига началась! У каждого по 2 карты влияния и 2 монеты.'],
-        winnerId: null
+    function sortHand(hand) {
+      hand.sort((a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank));
+    }
+
+    function cardHtml(card, opts = {}) {
+      const { selected = false, onclick = '' } = opts;
+      return `
+        <div ${onclick ? `onclick="${onclick}"` : ''} class="playing-card ${card.red ? 'red' : 'black'} ${onclick ? 'clickable' : ''} ${selected ? 'selected' : ''}">
+          <div class="text-sm font-bold leading-none">${card.rank}<span class="text-xs ml-0.5">${card.suit}</span></div>
+          <div class="text-2xl text-center leading-none">${card.suit}</div>
+          <div class="text-sm font-bold leading-none text-right rotate-180">${card.rank}<span class="text-xs ml-0.5">${card.suit}</span></div>
+        </div>`;
+    }
+
+    function cardMiniHtml(card) {
+      return `<span class="card-mini ${card.red ? 'red' : 'black'}">${card.rank}${card.suit}</span>`;
+    }
+
+    // =========================================================================
+    // ИГРА 1: ВЕРЮ — НЕ ВЕРЮ
+    // =========================================================================
+    function initBluff() {
+      const deck = createDeck36();
+      const players = lobbyPlayers.map(p => ({ id: p.id, name: p.name, isBot: p.isBot, hand: [] }));
+      let i = 0;
+      while (deck.length > 0) {
+        players[i % players.length].hand.push(deck.pop());
+        i++;
+      }
+      players.forEach(p => sortHand(p.hand));
+      selectedIndices = [];
+      state.screen = 'bluff';
+      state.bluff = {
+        players, turnIndex: 0, pile: [], pileHistory: [], lastPlay: null,
+        phase: 'play', revealInfo: null, winnerId: null,
+        log: ['Раздача готова! Называйте карты в войсе и кладите на стол.']
       };
-      scheduleCoupBot();
+      scheduleBluffBot();
     }
 
-    function aliveCardsCount(p) { return p.cards.filter(c => c.alive).length; }
-    function coupAlivePlayers() { return state.coup.players.filter(p => aliveCardsCount(p) > 0); }
-
-    function nextCoupTurn() {
-      const g = state.coup;
-      const alive = coupAlivePlayers();
-      if (alive.length <= 1) {
-        g.phase = 'gameover';
-        g.winnerId = alive[0]?.id || null;
-        g.pending = null;
-        g.log.unshift(`🏆 Властитель двора: ${alive[0]?.name || '—'}!`);
-        return;
-      }
-      for (let i = 1; i <= g.players.length; i++) {
-        const idx = (g.turnIndex + i) % g.players.length;
-        if (aliveCardsCount(g.players[idx]) > 0) {
-          g.turnIndex = idx;
-          break;
-        }
-      }
-      g.phase = 'action';
-      g.pending = null;
-      g.loseForId = null;
-      g.afterLose = null;
+    function checkBluffWin() {
+      const g = state.bluff;
+      const w = g.players.find(p => p.hand.length === 0);
+      if (w) { g.phase = 'gameover'; g.winnerId = w.id; g.log.unshift(`🏆 Победил ${w.name}!`); return true; }
+      return false;
     }
 
-    function playerHasRole(p, role) {
-      return p.cards.some(c => c.alive && c.role === role);
-    }
-
-    function replacePlayerRoleCard(p, role) {
-      const g = state.coup;
-      const idx = p.cards.findIndex(c => c.alive && c.role === role);
-      if (idx === -1) return;
-      g.deck.unshift(p.cards[idx].role);
-      for (let i = g.deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [g.deck[i], g.deck[j]] = [g.deck[j], g.deck[i]];
-      }
-      p.cards[idx].role = g.deck.pop();
-    }
-
-    function startLoseCard(playerId, afterLose) {
-      const g = state.coup;
-      const p = g.players.find(pl => pl.id === playerId);
-      if (!p || aliveCardsCount(p) === 0) {
-        nextCoupTurn();
-        return;
-      }
-      if (aliveCardsCount(p) === 1) {
-        const card = p.cards.find(c => c.alive);
-        card.alive = false;
-        g.log.unshift(`💀 ${p.name} теряет последнюю карту: ${ROLES[card.role].name}!`);
-        if (afterLose === 'execute') executePendingAction();
-        else nextCoupTurn();
-        return;
-      }
-      g.phase = 'lose_card';
-      g.loseForId = playerId;
-      g.afterLose = afterLose;
-    }
-
-    function executePendingAction() {
-      const g = state.coup;
-      const act = g.pending;
-      if (!act) return nextCoupTurn();
-      const actor = g.players.find(p => p.id === act.actorId);
-      const target = act.targetId ? g.players.find(p => p.id === act.targetId) : null;
-
-      if (act.type === 'income') {
-        actor.coins += 1;
-        g.log.unshift(`${actor.name} берёт Доход (+1 монета).`);
-        nextCoupTurn();
-      } else if (act.type === 'foreign_aid') {
-        actor.coins += 2;
-        g.log.unshift(`${actor.name} получает Иностр. помощь (+2 монеты).`);
-        nextCoupTurn();
-      } else if (act.type === 'tax') {
-        actor.coins += 3;
-        g.log.unshift(`👑 ${actor.name} собирает налог Герцога (+3 монеты).`);
-        nextCoupTurn();
-      } else if (act.type === 'steal' && target) {
-        const taken = Math.min(2, target.coins);
-        target.coins -= taken;
-        actor.coins += taken;
-        g.log.unshift(`⚓ ${actor.name} крадёт ${taken} монеты у ${target.name}.`);
-        nextCoupTurn();
-      } else if (act.type === 'coup' && target) {
-        g.log.unshift(`⚔️ ${actor.name} устраивает Переворот против ${target.name}!`);
-        startLoseCard(target.id, 'next');
-      } else if (act.type === 'assassinate' && target) {
-        g.log.unshift(`🗡️ ${actor.name} нанимает Ассасина против ${target.name}!`);
-        startLoseCard(target.id, 'next');
-      } else if (act.type === 'exchange') {
-        const draw = [];
-        for (let i = 0; i < 2 && g.deck.length > 0; i++) draw.push(g.deck.pop());
-        const alive = actor.cards.filter(c => c.alive).map(c => c.role);
-        g.pending.exchangePool = [...alive, ...draw];
-        g.pending.exchangeKeep = alive.length;
-        g.pending.pickedIndices = [];
-        g.phase = 'exchange';
-      } else {
-        nextCoupTurn();
-      }
-    }
-
-    function sendCoupAction(payload) {
-      sendAction({ game: 'coup', ...payload });
-    }
-
-    function handleCoupAction(actorId, payload) {
-      const g = state.coup;
+    function handleBluffAction(actorId, payload) {
+      const g = state.bluff;
       if (!g) return;
-      const curPlayer = g.players[g.turnIndex];
+      const cur = g.players[g.turnIndex];
 
-      if (payload.type === 'choose_action' && g.phase === 'action' && curPlayer.id === actorId) {
-        const actionType = payload.action;
-        if (curPlayer.coins >= 10 && actionType !== 'coup') {
-          if (actorId === myId) showToast('У вас 10+ монет — обязателен Переворот!');
-          return;
-        }
-        const needTarget = ['coup', 'assassinate', 'steal'].includes(actionType);
-        if (actionType === 'coup' && curPlayer.coins < 7) return;
-        if (actionType === 'assassinate' && curPlayer.coins < 3) return;
-
-        if (needTarget) {
-          g.pending = { type: actionType, actorId, targetId: null, passedIds: [] };
-          g.phase = 'target';
-        } else if (actionType === 'income') {
-          g.pending = { type: 'income', actorId };
-          executePendingAction();
-        } else if (actionType === 'foreign_aid') {
-          g.pending = { type: 'foreign_aid', actorId, claimedRole: null, passedIds: [] };
-          g.phase = 'response';
-          g.log.unshift(`${curPlayer.name} просит Иностр. помощь (+2).`);
-        } else if (actionType === 'tax') {
-          g.pending = { type: 'tax', actorId, claimedRole: 'duke', passedIds: [] };
-          g.phase = 'response';
-          g.log.unshift(`${curPlayer.name} заявляет Герцога (+3).`);
-        } else if (actionType === 'exchange') {
-          g.pending = { type: 'exchange', actorId, claimedRole: 'ambassador', passedIds: [] };
-          g.phase = 'response';
-          g.log.unshift(`${curPlayer.name} заявляет Посла (обмен карт).`);
-        }
+      if (payload.type === 'play' && g.phase === 'play' && cur.id === actorId) {
+        const indices = [...new Set(payload.indices)].filter(i => i >= 0 && i < cur.hand.length).sort((a, b) => b - a);
+        if (indices.length < 1 || indices.length > 4) return;
+        const cards = indices.map(i => cur.hand.splice(i, 1)[0]);
+        g.pile.push(...cards);
+        if (!g.pileHistory) g.pileHistory = [];
+        g.pileHistory.push({ playerId: cur.id, cards });
+        g.lastPlay = { playerId: cur.id, cards };
+        g.log.unshift(`${cur.name} выкладывает ${cards.length} карт(ы).`);
+        g.turnIndex = (g.turnIndex + 1) % g.players.length;
+        selectedIndices = [];
+        broadcastState(); renderAll(); scheduleBluffBot();
+      } else if (payload.type === 'believe' && g.phase === 'play' && cur.id === actorId && g.lastPlay) {
+        g.log.unshift(`✅ ${cur.name} верит — стопка (${g.pile.length} карт) в отбой.`);
+        g.pile = []; g.pileHistory = []; g.lastPlay = null;
+        checkBluffWin();
+        selectedIndices = [];
+        broadcastState(); renderAll(); scheduleBluffBot();
+      } else if (payload.type === 'doubt' && g.phase === 'play' && cur.id === actorId && g.lastPlay) {
+        const lastP = g.players.find(p => p.id === g.lastPlay.playerId);
+        g.log.unshift(`❗ ${cur.name} говорит «НЕ ВЕРЮ!» — вскрыты карты игрока ${lastP.name}!`);
+        g.revealInfo = {
+          text: `Вскрыты карты игрока ${lastP.name}. Решите в войсе, кто забирает стопку (${g.pile.length} карт):`,
+          cards: g.lastPlay.cards, callerId: cur.id, lastPlayerId: lastP.id
+        };
+        g.phase = 'reveal';
+        selectedIndices = [];
+        broadcastState(); renderAll();
+      } else if (payload.type === 'resolve_take' && g.phase === 'reveal') {
+        const targetId = payload.who === 'last' ? g.revealInfo.lastPlayerId : g.revealInfo.callerId;
+        const target = g.players.find(p => p.id === targetId);
+        target.hand.push(...g.pile);
+        sortHand(target.hand);
+        g.log.unshift(`📥 ${target.name} забирает стопку (${g.pile.length} карт).`);
+        g.pile = []; g.pileHistory = []; g.lastPlay = null; g.revealInfo = null; g.phase = 'play';
+        const targetIdx = g.players.findIndex(p => p.id === targetId);
+        g.turnIndex = (targetIdx + 1) % g.players.length;
+        checkBluffWin();
+        broadcastState(); renderAll(); scheduleBluffBot();
       }
-
-      else if (payload.type === 'choose_target' && g.phase === 'target' && curPlayer.id === actorId) {
-        const target = g.players.find(p => p.id === payload.targetId);
-        if (!target || target.id === actorId || aliveCardsCount(target) === 0) return;
-        g.pending.targetId = target.id;
-        if (g.pending.type === 'coup') {
-          curPlayer.coins -= 7;
-          executePendingAction();
-        } else if (g.pending.type === 'assassinate') {
-          curPlayer.coins -= 3;
-          g.pending.claimedRole = 'assassin';
-          g.pending.passedIds = [];
-          g.phase = 'response';
-          g.log.unshift(`${curPlayer.name} заявляет Ассасина против ${target.name}.`);
-        } else if (g.pending.type === 'steal') {
-          g.pending.claimedRole = 'captain';
-          g.pending.passedIds = [];
-          g.phase = 'response';
-          g.log.unshift(`${curPlayer.name} заявляет Капитана — кража у ${target.name}.`);
-        }
-      }
-
-      else if (payload.type === 'cancel_target' && g.phase === 'target' && curPlayer.id === actorId) {
-        g.pending = null;
-        g.phase = 'action';
-      }
-
-      else if (payload.type === 'pass' && (g.phase === 'response' || g.phase === 'block_response')) {
-        if (!g.pending.passedIds.includes(actorId)) g.pending.passedIds.push(actorId);
-        const waitFor = g.players.filter(p =>
-          aliveCardsCount(p) > 0 &&
-          p.id !== (g.phase === 'response' ? g.pending.actorId : g.pending.blockerId)
-        );
-        if (waitFor.every(p => g.pending.passedIds.includes(p.id))) {
-          if (g.phase === 'response') executePendingAction();
-          else {
-            g.log.unshift(`Блок принят. Действие отменено.`);
-            nextCoupTurn();
-          }
-        }
-      }
-
-      else if (payload.type === 'challenge' && g.phase === 'response' && g.pending.claimedRole) {
-        const actor = g.players.find(p => p.id === g.pending.actorId);
-        const challenger = g.players.find(p => p.id === actorId);
-        if (actor.id === challenger.id) return;
-        const role = g.pending.claimedRole;
-        if (playerHasRole(actor, role)) {
-          g.log.unshift(`✅ ${actor.name} доказал, что у него есть ${ROLES[role].name}! ${challenger.name} теряет карту.`);
-          replacePlayerRoleCard(actor, role);
-          startLoseCard(challenger.id, 'execute');
-        } else {
-          g.log.unshift(`❌ ${actor.name} блефовал (${ROLES[role].name})! Он теряет карту.`);
-          startLoseCard(actor.id, 'next');
-        }
-      }
-
-      else if (payload.type === 'block' && g.phase === 'response') {
-        const blocker = g.players.find(p => p.id === actorId);
-        if (blocker.id === g.pending.actorId) return;
-        g.pending.blockerId = blocker.id;
-        g.pending.blockRole = payload.blockRole;
-        g.pending.passedIds = [];
-        g.phase = 'block_response';
-        g.log.unshift(`🛡️ ${blocker.name} блокирует, заявляя ${ROLES[payload.blockRole].name}.`);
-      }
-
-      else if (payload.type === 'challenge_block' && g.phase === 'block_response') {
-        const blocker = g.players.find(p => p.id === g.pending.blockerId);
-        const challenger = g.players.find(p => p.id === actorId);
-        if (blocker.id === challenger.id) return;
-        const role = g.pending.blockRole;
-        if (playerHasRole(blocker, role)) {
-          g.log.unshift(`✅ ${blocker.name} доказал блок (${ROLES[role].name})! ${challenger.name} теряет карту.`);
-          replacePlayerRoleCard(blocker, role);
-          startLoseCard(challenger.id, 'next');
-        } else {
-          g.log.unshift(`❌ ${blocker.name} блефовал с блоком (${ROLES[role].name})! Он теряет карту.`);
-          startLoseCard(blocker.id, 'execute');
-        }
-      }
-
-      else if (payload.type === 'lose_card' && g.phase === 'lose_card' && g.loseForId === actorId) {
-        const p = g.players.find(pl => pl.id === actorId);
-        const c = p.cards[payload.cardIndex];
-        if (!c || !c.alive) return;
-        c.alive = false;
-        g.log.unshift(`💀 ${p.name} теряет карту: ${ROLES[c.role].name}.`);
-        if (g.afterLose === 'execute') executePendingAction();
-        else nextCoupTurn();
-      }
-
-      else if (payload.type === 'exchange_pick' && g.phase === 'exchange' && g.pending.actorId === actorId) {
-        const idx = payload.index;
-        const arr = g.pending.pickedIndices;
-        if (arr.includes(idx)) g.pending.pickedIndices = arr.filter(x => x !== idx);
-        else if (arr.length < g.pending.exchangeKeep) arr.push(idx);
-      }
-
-      else if (payload.type === 'exchange_confirm' && g.phase === 'exchange' && g.pending.actorId === actorId) {
-        if (g.pending.pickedIndices.length !== g.pending.exchangeKeep) return;
-        const actor = g.players.find(p => p.id === actorId);
-        const keepRoles = g.pending.pickedIndices.map(i => g.pending.exchangePool[i]);
-        const returnRoles = g.pending.exchangePool.filter((_, i) => !g.pending.pickedIndices.includes(i));
-        let k = 0;
-        actor.cards.forEach(c => { if (c.alive) c.role = keepRoles[k++]; });
-        g.deck.unshift(...returnRoles);
-        for (let i = g.deck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [g.deck[i], g.deck[j]] = [g.deck[j], g.deck[i]];
-        }
-        g.log.unshift(`📜 ${actor.name} обменял карты через Посла.`);
-        nextCoupTurn();
-      }
-
-      broadcastState();
-      renderAll();
-      scheduleCoupBot();
     }
 
-    function scheduleCoupBot() {
-      if (!isHost || !state.coup || state.coup.phase === 'gameover') return;
-      const g = state.coup;
+    function scheduleBluffBot() {
+      if (!isHost || state.screen !== 'bluff' || !state.bluff || state.bluff.phase !== 'play') return;
+      const g = state.bluff;
+      const cur = g.players[g.turnIndex];
+      if (!cur || !cur.isBot) return;
       clearTimeout(botTimer);
+      botTimer = setTimeout(() => {
+        if (cur.hand.length === 0) return handleBluffAction(cur.id, { type: 'believe' });
+        if (g.lastPlay && Math.random() < 0.3) return handleBluffAction(cur.id, { type: 'believe' });
+        handleBluffAction(cur.id, { type: 'play', indices: [Math.floor(Math.random() * cur.hand.length)] });
+      }, 900);
+    }
 
+    function toggleBluffCard(idx) {
+      if (state.bluff.phase !== 'play') return;
+      const pos = selectedIndices.indexOf(idx);
+      if (pos !== -1) selectedIndices.splice(pos, 1);
+      else if (selectedIndices.length < 4) selectedIndices.push(idx);
+      else showToast('Максимум 4 карты за ход');
+      renderBluff();
+    }
+    function playBluffCards() {
+      if (selectedIndices.length === 0) return showToast('Выберите хотя бы 1 карту');
+      sendAction({ game: 'bluff', type: 'play', indices: selectedIndices });
+    }
+    function callBluffBelieve() { sendAction({ game: 'bluff', type: 'believe' }); }
+    function callBluffDoubt() { sendAction({ game: 'bluff', type: 'doubt' }); }
+    function resolveBluffTake(who) { sendAction({ game: 'bluff', type: 'resolve_take', who }); }
+
+    function renderBluff() {
+      const g = state.bluff;
       const cur = g.players[g.turnIndex];
-      if (g.phase === 'action' && cur.isBot) {
-        botTimer = setTimeout(() => {
-          if (cur.coins >= 7) return handleCoupAction(cur.id, { type: 'choose_action', action: 'coup' });
-          const choices = ['income', 'foreign_aid', 'tax', 'steal', 'exchange'];
-          if (cur.coins >= 3) choices.push('assassinate');
-          const act = choices[Math.floor(Math.random() * choices.length)];
-          handleCoupAction(cur.id, { type: 'choose_action', action: act });
-        }, 900);
-        return;
-      }
+      const isMyTurn = g.phase === 'play' && cur.id === myId;
+      const me = g.players.find(p => p.id === myId);
 
-      if (g.phase === 'target' && cur.isBot) {
-        botTimer = setTimeout(() => {
-          const targets = g.players.filter(p => p.id !== cur.id && aliveCardsCount(p) > 0);
-          const t = targets[Math.floor(Math.random() * targets.length)];
-          handleCoupAction(cur.id, { type: 'choose_target', targetId: t.id });
-        }, 650);
-        return;
-      }
+      document.getElementById('b-pile-count').textContent = g.pile.length;
+      document.getElementById('b-status-text').textContent = g.phase === 'gameover'
+        ? `🏆 Победитель: ${g.players.find(p => p.id === g.winnerId)?.name || '—'}`
+        : (g.phase === 'reveal' ? 'Вскрытие карт!' : (isMyTurn ? 'Ваш ход!' : `Ходит: ${cur.name}`));
 
-      if (g.phase === 'lose_card') {
-        const p = g.players.find(pl => pl.id === g.loseForId);
-        if (p && p.isBot) {
-          botTimer = setTimeout(() => {
-            const idx = p.cards.findIndex(c => c.alive);
-            handleCoupAction(p.id, { type: 'lose_card', cardIndex: idx });
-          }, 700);
-        }
-        return;
-      }
+      document.getElementById('b-last-play-text').textContent = g.lastPlay
+        ? `${g.players.find(p => p.id === g.lastPlay.playerId)?.name || ''}: ${g.lastPlay.cards.length} шт.`
+        : 'Пусто';
 
-      if (g.phase === 'exchange') {
-        const p = g.players.find(pl => pl.id === g.pending.actorId);
-        if (p && p.isBot) {
-          botTimer = setTimeout(() => {
-            g.pending.pickedIndices = Array.from({ length: g.pending.exchangeKeep }, (_, i) => i);
-            handleCoupAction(p.id, { type: 'exchange_confirm' });
-          }, 700);
-        }
-        return;
-      }
+      const myPlayedEl = document.getElementById('b-my-played-cards');
+      const myHistory = (g.pileHistory || []).filter(e => e.playerId === myId);
+      myPlayedEl.innerHTML = myHistory.length > 0
+        ? myHistory.map(e => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-wood-950/70 border border-gold-500/25">${e.cards.map(c => cardMiniHtml(c)).join('')}</span>`).join('')
+        : '<span>пока пусто</span>';
 
-      if (g.phase === 'response' || g.phase === 'block_response') {
-        const excludeId = g.phase === 'response' ? g.pending.actorId : g.pending.blockerId;
-        const waitingBots = g.players.filter(p =>
-          p.isBot && aliveCardsCount(p) > 0 && p.id !== excludeId && !g.pending.passedIds.includes(p.id)
-        );
-        if (waitingBots.length > 0) {
-          const bot = waitingBots[0];
-          botTimer = setTimeout(() => {
-            const roll = Math.random();
-            if (g.phase === 'response' && g.pending.claimedRole && roll < 0.14) {
-              handleCoupAction(bot.id, { type: 'challenge' });
-            } else if (g.phase === 'response' && g.pending.type === 'foreign_aid' && playerHasRole(bot, 'duke') && roll < 0.7) {
-              handleCoupAction(bot.id, { type: 'block', blockRole: 'duke' });
-            } else if (g.phase === 'response' && g.pending.type === 'assassinate' && g.pending.targetId === bot.id && playerHasRole(bot, 'contessa')) {
-              handleCoupAction(bot.id, { type: 'block', blockRole: 'contessa' });
-            } else {
-              handleCoupAction(bot.id, { type: 'pass' });
-            }
-          }, 650);
-        }
+      document.getElementById('b-players-grid').innerHTML = g.players.map((p, idx) => `
+        <div class="panel rounded-2xl p-3.5 ${g.phase === 'play' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''}">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="text-sm font-semibold truncate">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)} ${p.id === myId ? '<span class="text-[10px] text-gold-400">(вы)</span>' : ''}</div>
+            <span class="text-xs font-bold text-gold-400 shrink-0">${p.hand.length} шт.</span>
+          </div>
+          <div class="flex items-center gap-1">${p.hand.length === 0 ? '<span class="text-xs text-emerald-300 font-semibold">Пусто!</span>' : '<div class="card-back"></div>'.repeat(Math.min(p.hand.length, 4))}</div>
+        </div>`).join('');
+
+      const revBox = document.getElementById('b-reveal-box');
+      if (g.phase === 'reveal' || g.phase === 'gameover') {
+        revBox.classList.remove('hidden');
+        document.getElementById('b-reveal-text').textContent = g.phase === 'gameover'
+          ? `🏆 Победил ${g.players.find(p => p.id === g.winnerId)?.name || '—'}!`
+          : (g.revealInfo?.text || '');
+        document.getElementById('b-reveal-cards').innerHTML = (g.revealInfo?.cards || []).map(c => cardHtml(c)).join('');
+        const isRev = g.phase === 'reveal';
+        const canRes = isRev && (myId === g.revealInfo.callerId || isHost);
+        document.getElementById('b-btn-take-loser').classList.toggle('hidden', !isRev);
+        document.getElementById('b-btn-take-caller').classList.toggle('hidden', !isRev);
+        document.getElementById('b-btn-take-loser').disabled = !canRes;
+        document.getElementById('b-btn-take-caller').disabled = !canRes;
+        document.getElementById('b-btn-restart').classList.toggle('hidden', g.phase !== 'gameover' || !isHost);
+      } else revBox.classList.add('hidden');
+
+      const myHand = me ? me.hand : [];
+      document.getElementById('b-my-count').textContent = myHand.length;
+      document.getElementById('b-selected-count').textContent = selectedIndices.length;
+      document.getElementById('b-my-hand').innerHTML = myHand.length === 0
+        ? '<div class="text-sm text-emerald-300 italic py-4">У вас не осталось карт!</div>'
+        : myHand.map((c, idx) => cardHtml(c, { selected: selectedIndices.includes(idx), onclick: `toggleBluffCard(${idx})` })).join('');
+
+      document.getElementById('b-btn-play').disabled = !isMyTurn || selectedIndices.length === 0;
+      document.getElementById('b-btn-believe').disabled = !(isMyTurn && g.lastPlay);
+      document.getElementById('b-btn-doubt').disabled = !(isMyTurn && g.lastPlay);
+      document.getElementById('b-log').innerHTML = g.log.slice(0, 12).map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
+    }
+
+    // =========================================================================
+    // ИГРА 2: 21 (ОЧКО)
+    // =========================================================================
+    function score21(hand) {
+      return hand.reduce((sum, c) => sum + (CARD_VAL_21[c.rank] || 0), 0);
+    }
+
+    function init21() {
+      const deck = createDeck36();
+      const players = lobbyPlayers.map(p => ({
+        id: p.id, name: p.name, isBot: p.isBot,
+        hand: [deck.pop(), deck.pop()],
+        status: 'playing' // playing | stand | bust
+      }));
+      players.forEach(p => { if (score21(p.hand) > 21) p.status = 'bust'; });
+      state.screen = '21';
+      state.t21 = {
+        deck, players, turnIndex: 0, phase: 'playing', winners: [],
+        log: ['Раздали по 2 карты. Кто ближе к 21 без перебора — тот победил!']
+      };
+      advance21IfNeeded();
+      schedule21Bot();
+    }
+
+    function advance21IfNeeded() {
+      const g = state.t21;
+      let tries = 0;
+      while (tries < g.players.length && g.players[g.turnIndex].status !== 'playing') {
+        g.turnIndex = (g.turnIndex + 1) % g.players.length;
+        tries++;
+      }
+      if (g.players.every(p => p.status !== 'playing')) {
+        finish21();
       }
     }
 
-    function renderCoup() {
-      const g = state.coup;
-      document.getElementById('coup-deck-count').textContent = g.deck.length;
-      const cur = g.players[g.turnIndex];
-
-      if (g.phase === 'gameover') {
-        const w = g.players.find(p => p.id === g.winnerId);
-        document.getElementById('coup-status-text').textContent = `🏆 Победитель: ${w ? w.name : '—'}`;
-      } else if (g.phase === 'response') {
-        document.getElementById('coup-status-text').textContent = 'Реакция на действие (проверка / блок / пропуск)';
-      } else if (g.phase === 'block_response') {
-        document.getElementById('coup-status-text').textContent = 'Реакция на блок';
-      } else if (g.phase === 'lose_card') {
-        const lp = g.players.find(p => p.id === g.loseForId);
-        document.getElementById('coup-status-text').textContent = `${lp?.name || ''} выбирает карту для сброса`;
-      } else {
-        document.getElementById('coup-status-text').textContent = cur.id === myId ? 'Ваш ход!' : `Ходит: ${cur.name}`;
+    function finish21() {
+      const g = state.t21;
+      g.phase = 'gameover';
+      const valid = g.players.filter(p => p.status !== 'bust');
+      if (valid.length === 0) {
+        g.winners = [];
+        g.log.unshift('Все перебрали! Ничья.');
+        return;
       }
+      const best = Math.max(...valid.map(p => score21(p.hand)));
+      g.winners = valid.filter(p => score21(p.hand) === best).map(p => p.id);
+      const names = valid.filter(p => score21(p.hand) === best).map(p => p.name).join(', ');
+      g.log.unshift(`🏆 Победа (${best} очков): ${names}!`);
+    }
 
-      document.getElementById('coup-players-grid').innerHTML = g.players.map((p, idx) => {
+    function handle21Action(actorId, payload) {
+      const g = state.t21;
+      if (!g || g.phase !== 'playing') return;
+      const cur = g.players[g.turnIndex];
+      if (cur.id !== actorId || cur.status !== 'playing') return;
+
+      if (payload.type === 'hit') {
+        if (g.deck.length === 0) g.deck = createDeck36();
+        const card = g.deck.pop();
+        cur.hand.push(card);
+        const s = score21(cur.hand);
+        if (s > 21) {
+          cur.status = 'bust';
+          g.log.unshift(`💥 ${cur.name} берёт карту — перебор (${s})!`);
+          g.turnIndex = (g.turnIndex + 1) % g.players.length;
+          advance21IfNeeded();
+        } else if (s === 21) {
+          cur.status = 'stand';
+          g.log.unshift(`🎯 ${cur.name} набирает ровно 21!`);
+          g.turnIndex = (g.turnIndex + 1) % g.players.length;
+          advance21IfNeeded();
+        } else {
+          g.log.unshift(`${cur.name} берёт карту.`);
+        }
+      } else if (payload.type === 'stand') {
+        cur.status = 'stand';
+        g.log.unshift(`${cur.name} говорит «Хватит».`);
+        g.turnIndex = (g.turnIndex + 1) % g.players.length;
+        advance21IfNeeded();
+      }
+      broadcastState(); renderAll(); schedule21Bot();
+    }
+
+    function schedule21Bot() {
+      if (!isHost || state.screen !== '21' || !state.t21 || state.t21.phase !== 'playing') return;
+      const g = state.t21;
+      const cur = g.players[g.turnIndex];
+      if (!cur || !cur.isBot) return;
+      clearTimeout(botTimer);
+      botTimer = setTimeout(() => {
+        const s = score21(cur.hand);
+        handle21Action(cur.id, { type: s < 16 ? 'hit' : 'stand' });
+      }, 850);
+    }
+
+    function render21() {
+      const g = state.t21;
+      const cur = g.players[g.turnIndex];
+      const isMyTurn = g.phase === 'playing' && cur.id === myId;
+      document.getElementById('t21-deck-count').textContent = g.deck.length;
+      document.getElementById('t21-status-text').textContent = g.phase === 'gameover'
+        ? (g.winners.length ? `🏆 Победитель: ${g.players.filter(p => g.winners.includes(p.id)).map(p => p.name).join(', ')}` : 'Все перебрали!')
+        : (isMyTurn ? 'Ваш ход!' : `Ходит: ${cur.name}`);
+
+      document.getElementById('t21-players-grid').innerHTML = g.players.map((p, idx) => {
         const isMe = p.id === myId;
-        const alive = aliveCardsCount(p) > 0;
-        const active = g.phase !== 'gameover' && idx === g.turnIndex;
+        const showCards = isMe || g.phase === 'gameover' || p.status === 'bust';
+        const s = score21(p.hand);
+        const isWin = g.winners.includes(p.id);
         return `
-          <div class="panel rounded-2xl p-4 ${active ? 'ring-2 ring-gold-400' : ''} ${!alive ? 'opacity-45' : ''}">
+          <div class="panel rounded-2xl p-4 ${g.phase === 'playing' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''} ${isWin ? 'ring-2 ring-emerald-400' : ''}">
             <div class="flex items-center justify-between mb-3">
-              <div class="font-semibold flex items-center gap-1.5">
-                <span>${p.isBot ? '🤖' : '🧑'}</span>
-                <span>${escapeHtml(p.name)}</span>
-                ${isMe ? '<span class="text-[11px] px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-400">вы</span>' : ''}
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-wood-950 border border-gold-500/40 text-xs font-bold text-gold-400">🪙 ${p.coins}</span>
+              <div class="font-semibold text-sm">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)} ${isMe ? '<span class="text-[10px] text-gold-400">(вы)</span>' : ''}</div>
+              <span class="text-xs font-bold ${p.status === 'bust' ? 'text-red-400' : 'text-gold-400'}">
+                ${showCards ? `${s} очк.` : `${p.hand.length} карт.`} ${p.status === 'bust' ? '(Перебор)' : (p.status === 'stand' ? '(Стоп)' : '')}
+              </span>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              ${p.cards.map(c => {
-                if (!c.alive || isMe || g.phase === 'gameover') {
-                  const r = ROLES[c.role];
-                  return `
-                    <div class="role-card role-${r.id} p-2.5 text-center ${!c.alive ? 'lost' : ''}">
-                      <div class="text-xl">${r.icon}</div>
-                      <div class="text-xs font-bold text-parchment-100 mt-0.5">${r.name}</div>
-                      <div class="text-[10px] text-parchment-100/80">${!c.alive ? 'Вскрыта' : r.desc}</div>
-                    </div>`;
-                }
-                return `
-                  <div class="card-back rounded-xl p-2.5 flex items-center justify-center min-h-[76px] text-gold-400/60 font-bold text-lg">
-                    ?
-                  </div>`;
-              }).join('')}
+            <div class="flex flex-wrap gap-2">
+              ${showCards ? p.hand.map(c => cardHtml(c)).join('') : '<div class="card-back"></div>'.repeat(p.hand.length)}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
 
-      const titleEl = document.getElementById('coup-phase-title');
-      const ctrlEl = document.getElementById('coup-phase-controls');
-      const me = g.players.find(p => p.id === myId);
-      const iAmAlive = me && aliveCardsCount(me) > 0;
+      document.getElementById('t21-btn-hit').classList.toggle('hidden', g.phase === 'gameover');
+      document.getElementById('t21-btn-stand').classList.toggle('hidden', g.phase === 'gameover');
+      document.getElementById('t21-btn-hit').disabled = !isMyTurn;
+      document.getElementById('t21-btn-stand').disabled = !isMyTurn;
+      document.getElementById('t21-btn-restart').classList.toggle('hidden', g.phase !== 'gameover' || !isHost);
+      document.getElementById('t21-result-text').textContent = g.phase === 'gameover'
+        ? (g.winners.length ? `Раунд завершён!` : 'Все перебрали!')
+        : (isMyTurn ? 'Выберите: взять ещё карту или остановиться' : `Ждём ход: ${cur.name}`);
+      document.getElementById('t21-log').innerHTML = g.log.slice(0, 12).map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
+    }
 
-      if (g.phase === 'gameover') {
-        titleEl.textContent = 'Партия завершена';
-        ctrlEl.innerHTML = isHost
-          ? `<button onclick="restartCurrentGame()" class="btn-gold px-6 py-2.5 rounded-xl">Сыграть снова</button>`
-          : `<span class="text-sm text-parchment-200/75">Ожидание хоста...</span>`;
-      } else if (g.phase === 'action') {
-        if (cur.id === myId) {
-          const mustCoup = me.coins >= 10;
-          titleEl.textContent = mustCoup ? 'У вас 10+ монет — выберите Переворот!' : 'Выберите действие:';
-          ctrlEl.innerHTML = `
-            <button ${mustCoup ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'income'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">Доход (+1)</button>
-            <button ${mustCoup ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'foreign_aid'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">Иностр. помощь (+2)</button>
-            <button ${me.coins < 7 ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'coup'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">⚔️ Переворот (−7)</button>
-            <button ${mustCoup ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'tax'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">👑 Налог / Герцог (+3)</button>
-            <button ${mustCoup || me.coins < 3 ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'assassinate'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">🗡️ Убийство (−3)</button>
-            <button ${mustCoup ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'steal'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">⚓ Вымогательство</button>
-            <button ${mustCoup ? 'disabled' : ''} onclick="sendCoupAction({type:'choose_action', action:'exchange'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">📜 Обмен / Посол</button>
-          `;
-        } else {
-          titleEl.textContent = `Ожидание хода: ${cur.name}...`;
-          ctrlEl.innerHTML = '';
-        }
-      } else if (g.phase === 'target') {
-        if (cur.id === myId) {
-          titleEl.textContent = 'Выберите цель:';
-          const targets = g.players.filter(p => p.id !== myId && aliveCardsCount(p) > 0);
-          ctrlEl.innerHTML = targets.map(t =>
-            `<button onclick="sendCoupAction({type:'choose_target', targetId:'${t.id}'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">${escapeHtml(t.name)}</button>`
-          ).join('') + `<button onclick="sendCoupAction({type:'cancel_target'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm">Отмена</button>`;
-        } else {
-          titleEl.textContent = `${cur.name} выбирает цель...`;
-          ctrlEl.innerHTML = '';
-        }
-      } else if (g.phase === 'response') {
-        const isActor = g.pending.actorId === myId;
-        const passed = g.pending.passedIds.includes(myId);
-        if (isActor || !iAmAlive || passed) {
-          titleEl.textContent = 'Ожидание реакции соперников...';
-          ctrlEl.innerHTML = '';
-        } else {
-          titleEl.textContent = 'Ваша реакция:';
-          let btns = `<button onclick="sendCoupAction({type:'pass'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">Ок (пропустить)</button>`;
-          if (g.pending.claimedRole) {
-            btns += `<button onclick="sendCoupAction({type:'challenge'})" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-crimson-600 hover:bg-crimson-700 text-white border border-red-400/40">Не верю! (Оспорить)</button>`;
-          }
-          if (g.pending.type === 'foreign_aid') {
-            btns += `<button onclick="sendCoupAction({type:'block', blockRole:'duke'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">Блокирую! (Герцог)</button>`;
-          }
-          if (g.pending.type === 'assassinate' && g.pending.targetId === myId) {
-            btns += `<button onclick="sendCoupAction({type:'block', blockRole:'contessa'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">Блокирую! (Графиня)</button>`;
-          }
-          if (g.pending.type === 'steal' && g.pending.targetId === myId) {
-            btns += `<button onclick="sendCoupAction({type:'block', blockRole:'captain'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">Блокирую! (Капитан)</button>`;
-            btns += `<button onclick="sendCoupAction({type:'block', blockRole:'ambassador'})" class="btn-gold px-4 py-2.5 rounded-xl text-sm">Блокирую! (Посол)</button>`;
-          }
-          ctrlEl.innerHTML = btns;
-        }
-      } else if (g.phase === 'block_response') {
-        const isBlocker = g.pending.blockerId === myId;
-        const passed = g.pending.passedIds.includes(myId);
-        if (isBlocker || !iAmAlive || passed) {
-          titleEl.textContent = 'Ожидание реакции на блок...';
-          ctrlEl.innerHTML = '';
-        } else {
-          titleEl.textContent = `Блок картой ${ROLES[g.pending.blockRole].name}. Ваша реакция:`;
-          ctrlEl.innerHTML = `
-            <button onclick="sendCoupAction({type:'pass'})" class="btn-wood px-4 py-2.5 rounded-xl text-sm font-semibold">Ок (принять блок)</button>
-            <button onclick="sendCoupAction({type:'challenge_block'})" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-crimson-600 hover:bg-crimson-700 text-white border border-red-400/40">Не верю! (Оспорить блок)</button>
-          `;
-        }
-      } else if (g.phase === 'lose_card') {
-        if (g.loseForId === myId) {
-          titleEl.textContent = 'Выберите карту влияния, которую хотите потерять:';
-          ctrlEl.innerHTML = me.cards.map((c, idx) => c.alive
-            ? `<button onclick="sendCoupAction({type:'lose_card', cardIndex:${idx}})" class="btn-wood px-5 py-2.5 rounded-xl text-sm font-bold border-red-400/50">${ROLES[c.role].icon} ${ROLES[c.role].name}</button>`
-            : ''
-          ).join('');
-        } else {
-          titleEl.textContent = 'Игрок сбрасывает карту...';
-          ctrlEl.innerHTML = '';
-        }
-      } else if (g.phase === 'exchange') {
-        if (g.pending.actorId === myId) {
-          titleEl.textContent = `Оставьте ${g.pending.exchangeKeep} карты (остальные уйдут в колоду):`;
-          ctrlEl.innerHTML = g.pending.exchangePool.map((r, i) => {
-            const picked = g.pending.pickedIndices.includes(i);
-            return `<button onclick="sendCoupAction({type:'exchange_pick', index:${i}})" class="${picked ? 'btn-gold' : 'btn-wood'} px-4 py-2.5 rounded-xl text-sm font-semibold">${ROLES[r].icon} ${ROLES[r].name}</button>`;
-          }).join('') + `<button ${g.pending.pickedIndices.length !== g.pending.exchangeKeep ? 'disabled' : ''} onclick="sendCoupAction({type:'exchange_confirm'})" class="btn-gold px-5 py-2.5 rounded-xl text-sm ml-2">Подтвердить</button>`;
-        } else {
-          titleEl.textContent = 'Посол обменивает карты...';
-          ctrlEl.innerHTML = '';
-        }
+    // =========================================================================
+    // ИГРА 3: РУССКАЯ РУЛЕТКА (6 КАРТ: 5 КРУГОВ, 1 КРАСНЫЙ КРЕСТ)
+    // =========================================================================
+    function createDrum() {
+      const cards = [
+        { type: 'circle', revealed: false, by: '' },
+        { type: 'circle', revealed: false, by: '' },
+        { type: 'circle', revealed: false, by: '' },
+        { type: 'circle', revealed: false, by: '' },
+        { type: 'circle', revealed: false, by: '' },
+        { type: 'cross', revealed: false, by: '' },
+      ];
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
       }
+      return cards;
+    }
 
-      document.getElementById('coup-log').innerHTML = g.log.slice(0, 14).map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
+    function initRoulette() {
+      state.screen = 'roulette';
+      state.roulette = {
+        round: 1,
+        players: lobbyPlayers.map(p => ({ id: p.id, name: p.name, isBot: p.isBot, alive: true })),
+        cards: createDrum(),
+        turnIndex: 0,
+        phase: 'playing', // playing | hit | gameover
+        winnerId: null,
+        log: ['Барабан заряжен: 5 кругов (выжил) и 1 красный крест. По очереди тяните карту!']
+      };
+      scheduleRouletteBot();
+    }
+
+    function rrNextAlive(fromIdx) {
+      const g = state.roulette;
+      for (let i = 1; i <= g.players.length; i++) {
+        const idx = (fromIdx + i) % g.players.length;
+        if (g.players[idx].alive) return idx;
+      }
+      return fromIdx;
+    }
+
+    function handleRouletteAction(actorId, payload) {
+      const g = state.roulette;
+      if (!g) return;
+      const cur = g.players[g.turnIndex];
+
+      if (payload.type === 'pick' && g.phase === 'playing' && cur.id === actorId) {
+        const c = g.cards[payload.index];
+        if (!c || c.revealed) return;
+        c.revealed = true;
+        c.by = cur.name;
+
+        if (c.type === 'cross') {
+          cur.alive = false;
+          g.log.unshift(`✖ ${cur.name} вытянул КРАСНЫЙ КРЕСТ и выбывает!`);
+          const alive = g.players.filter(p => p.alive);
+          if (alive.length <= 1) {
+            g.phase = 'gameover';
+            g.winnerId = alive[0]?.id || null;
+            g.log.unshift(`🏆 Выжил последний игрок: ${alive[0]?.name || '—'}!`);
+          } else {
+            g.phase = 'hit';
+            g.turnIndex = rrNextAlive(g.turnIndex);
+          }
+        } else {
+          g.log.unshift(`◯ ${cur.name} вытянул круг — выжил!`);
+          g.turnIndex = rrNextAlive(g.turnIndex);
+        }
+        broadcastState(); renderAll(); scheduleRouletteBot();
+      } else if (payload.type === 'nextDrum' && g.phase === 'hit') {
+        g.round++;
+        g.cards = createDrum();
+        g.phase = 'playing';
+        g.log.unshift(`— Новый барабан #${g.round}: снова 5 кругов и 1 крест! —`);
+        broadcastState(); renderAll(); scheduleRouletteBot();
+      }
+    }
+
+    function scheduleRouletteBot() {
+      if (!isHost || state.screen !== 'roulette' || !state.roulette || state.roulette.phase !== 'playing') return;
+      const g = state.roulette;
+      const cur = g.players[g.turnIndex];
+      if (!cur || !cur.isBot) return;
+      clearTimeout(botTimer);
+      botTimer = setTimeout(() => {
+        const closed = g.cards.map((c, i) => (!c.revealed ? i : -1)).filter(i => i !== -1);
+        if (closed.length === 0) return;
+        const pick = closed[Math.floor(Math.random() * closed.length)];
+        handleRouletteAction(cur.id, { type: 'pick', index: pick });
+      }, 950);
+    }
+
+    function renderRoulette() {
+      const g = state.roulette;
+      const cur = g.players[g.turnIndex];
+      const isMyTurn = g.phase === 'playing' && cur.id === myId;
+      document.getElementById('rr-round').textContent = g.round;
+      document.getElementById('rr-status-text').textContent = g.phase === 'gameover'
+        ? `🏆 Победитель: ${g.players.find(p => p.id === g.winnerId)?.name || '—'}`
+        : (g.phase === 'hit' ? 'Кто-то словил крест! Заряжайте новый барабан.' : (isMyTurn ? 'Ваш ход — выберите карту!' : `Тянет: ${cur.name}`));
+
+      document.getElementById('rr-players-grid').innerHTML = g.players.map((p, idx) => `
+        <div class="panel rounded-xl p-3 text-center ${g.phase === 'playing' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''} ${!p.alive ? 'opacity-40' : ''}">
+          <div class="text-sm font-semibold truncate">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)}</div>
+          <div class="text-[11px] mt-1 ${p.alive ? 'text-emerald-300' : 'text-red-400 font-bold'}">${p.alive ? '◯ В игре' : '✖ Выбыл'}</div>
+        </div>`).join('');
+
+      document.getElementById('rr-cards-grid').innerHTML = g.cards.map((c, idx) => {
+        if (!c.revealed) {
+          return `<button ${!isMyTurn ? 'disabled' : ''} onclick="sendAction({ game: 'roulette', type: 'pick', index: ${idx} })" class="rr-card closed">
+            <span class="text-3xl text-gold-400/80 font-bold">${idx + 1}</span>
+            <span class="text-[11px] uppercase tracking-wider text-parchment-200/70">Выбрать</span>
+          </button>`;
+        }
+        if (c.type === 'circle') {
+          return `<div class="rr-card safe">
+            <span class="text-5xl text-emerald-300 leading-none">◯</span>
+            <span class="text-xs font-bold text-emerald-200">Выжил</span>
+            <span class="text-[10px] text-emerald-100/75">${escapeHtml(c.by)}</span>
+          </div>`;
+        }
+        return `<div class="rr-card dead">
+          <span class="text-5xl text-red-400 leading-none font-bold">✖</span>
+          <span class="text-xs font-bold text-red-200">КРЕСТ!</span>
+          <span class="text-[10px] text-red-100/80">${escapeHtml(c.by)}</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('rr-btn-next').classList.toggle('hidden', g.phase !== 'hit' || !isHost);
+      document.getElementById('rr-btn-restart').classList.toggle('hidden', g.phase !== 'gameover' || !isHost);
+      document.getElementById('rr-log').innerHTML = g.log.slice(0, 12).map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
+    }
+
+    // =========================================================================
+    // ОБЩИЙ РЕНДЕР
+    // =========================================================================
+    function renderAll() {
+      document.getElementById('screen-lobby').classList.toggle('hidden', state.screen !== 'lobby');
+      document.getElementById('screen-bluff').classList.toggle('hidden', state.screen !== 'bluff');
+      document.getElementById('screen-21').classList.toggle('hidden', state.screen !== '21');
+      document.getElementById('screen-roulette').classList.toggle('hidden', state.screen !== 'roulette');
+
+      if (state.screen === 'lobby') {
+        document.getElementById('lobby-players-count').textContent = `${lobbyPlayers.length} игр.`;
+        const list = document.getElementById('lobby-players-list');
+        list.innerHTML = lobbyPlayers.length === 0
+          ? `<div class="text-sm text-parchment-200/60 italic py-6 text-center border border-dashed border-gold-500/25 rounded-xl">Создайте комнату или начните игру с ботами</div>`
+          : lobbyPlayers.map(p => `
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-wood-950/70 border border-gold-500/25">
+                <span class="font-medium text-parchment-100">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)}</span>
+                <span class="text-xs text-gold-400/80">${p.isHost ? 'Хост' : (p.isBot ? 'Бот' : 'Игрок')}</span>
+              </div>`).join('');
+        document.getElementById('host-controls').classList.toggle('hidden', !(isHost && lobbyPlayers.length > 0));
+        document.getElementById('guest-controls').classList.toggle('hidden', !(!isHost && isOnline));
+      }
+      if (state.screen === 'bluff' && state.bluff) renderBluff();
+      if (state.screen === '21' && state.t21) render21();
+      if (state.screen === 'roulette' && state.roulette) renderRoulette();
     }
 
     renderAll();
