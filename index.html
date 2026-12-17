@@ -27,11 +27,64 @@
     body { background: radial-gradient(circle at top, #35261a 0%, #16100b 75%); color: #f5ebd6; min-height: 100vh; }
     .panel { background: rgba(31, 22, 15, 0.88); border: 1px solid rgba(201, 155, 73, 0.35); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); }
     .btn-gold { background: linear-gradient(180deg, #dfb86a 0%, #b88a3c 100%); color: #1a120b; font-weight: 700; transition: transform .12s ease, filter .12s ease; }
-    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn-gold:active:not(:disabled) { transform: translateY(0) scale(0.97); }
     .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-wood { background: #2f2217; border: 1px solid rgba(201, 155, 73, 0.35); color: #f5ebd6; transition: background .12s ease, border-color .12s ease; }
-    .btn-wood:hover:not(:disabled) { background: #3f2e20; border-color: rgba(224, 184, 107, 0.65); }
+    .btn-wood { background: #2f2217; border: 1px solid rgba(201, 155, 73, 0.35); color: #f5ebd6; transition: background .12s ease, border-color .12s ease, transform .12s ease; }
+    .btn-wood:hover:not(:disabled) { background: #3f2e20; border-color: rgba(224, 184, 107, 0.65); transform: translateY(-1px); }
+    .btn-wood:active:not(:disabled) { transform: scale(0.97); }
     .btn-wood:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Анимации */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardDeal {
+      from { opacity: 0; transform: translateY(-14px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes miniPop {
+      0% { opacity: 0; transform: scale(0.6); }
+      70% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes turnPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(224, 184, 107, 0.8), 0 0 12px rgba(224, 184, 107, 0.2); }
+      50% { box-shadow: 0 0 0 2px rgba(224, 184, 107, 1), 0 0 22px rgba(224, 184, 107, 0.5); }
+    }
+    @keyframes rrRevealSafe {
+      0% { transform: perspective(600px) rotateY(90deg) scale(0.9); opacity: 0.2; }
+      65% { transform: perspective(600px) rotateY(-8deg) scale(1.03); opacity: 1; }
+      100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes rrRevealDead {
+      0% { transform: perspective(600px) rotateY(90deg) scale(0.85); opacity: 0.2; }
+      30% { transform: scale(1.08) rotate(-5deg); opacity: 1; }
+      50% { transform: scale(1.05) rotate(5deg); }
+      70% { transform: scale(1.02) rotate(-3deg); }
+      85% { transform: scale(1.01) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px) rotate(-0.4deg); }
+      30% { transform: translateX(8px) rotate(0.4deg); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .screen-anim { animation: fadeSlideUp .28s cubic-bezier(.22, .61, .36, 1) both; }
+    .active-turn { animation: turnPulse 1.8s ease-in-out infinite; }
+    .shake-now { animation: screenShake .42s ease-in-out; }
+    .toast-anim { animation: toastIn .2s ease-out both; }
+    .deal-anim { animation: cardDeal .26s ease-out both; }
 
     /* Игральная карта */
     .playing-card {
@@ -46,14 +99,15 @@
       justify-content: space-between;
       padding: 5px 6px;
       user-select: none;
-      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+      transform: translateY(0) scale(1);
+      transition: transform .15s cubic-bezier(.22, .61, .36, 1), box-shadow .15s ease, border-color .15s ease;
     }
     .playing-card.clickable { cursor: pointer; }
-    .playing-card.clickable:hover { transform: translateY(-6px); }
+    .playing-card.clickable:hover { transform: translateY(-7px) scale(1.02); box-shadow: 0 10px 18px rgba(0,0,0,0.5); }
     .playing-card.selected {
-      transform: translateY(-14px);
+      transform: translateY(-16px) scale(1.03);
       border-color: #e0b86b;
-      box-shadow: 0 10px 20px rgba(224, 184, 107, 0.45);
+      box-shadow: 0 12px 22px rgba(224, 184, 107, 0.5);
     }
     .playing-card.red { color: #9e2a2b; }
     .playing-card.black { color: #1c1612; }
@@ -69,6 +123,7 @@
       font-size: 13px;
       line-height: 1.2;
       box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      animation: miniPop .22s ease-out both;
     }
     .card-mini.red { color: #9e2a2b; }
     .card-mini.black { color: #1c1612; }
@@ -100,21 +155,24 @@
       cursor: pointer;
     }
     .rr-card.closed:hover:not(:disabled) {
-      transform: translateY(-4px);
+      transform: translateY(-6px) scale(1.03);
       border-color: #e0b86b;
-      box-shadow: 0 12px 24px rgba(224, 184, 107, 0.3);
+      box-shadow: 0 14px 26px rgba(224, 184, 107, 0.35);
     }
+    .rr-card.closed:active:not(:disabled) { transform: scale(0.95); }
     .rr-card.closed:disabled { opacity: 0.65; cursor: not-allowed; }
     .rr-card.safe {
       background: linear-gradient(160deg, #064e3b 0%, #022c22 100%);
       border: 3px solid #34d399;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
     }
     .rr-card.dead {
       background: linear-gradient(160deg, #7f1d1d 0%, #450a0a 100%);
       border: 3px solid #ef4444;
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.65);
     }
+    .rr-card.flip-safe { animation: rrRevealSafe .4s cubic-bezier(.22, .61, .36, 1) both; }
+    .rr-card.flip-dead { animation: rrRevealDead .48s ease-out both; }
 
     .custom-scroll::-webkit-scrollbar { width: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 8px; }
@@ -123,7 +181,6 @@
 </head>
 <body class="font-sans antialiased">
   <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8">
-    <!-- Шапка -->
     <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-wood-800 border border-gold-500/40 flex items-center justify-center text-2xl shadow-lg">🍺</div>
@@ -141,32 +198,32 @@
       </div>
     </header>
 
-    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-wood-800 border border-gold-400/60 text-parchment-100 text-sm shadow-2xl"></div>
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden toast-anim px-4 py-2.5 rounded-xl bg-wood-800 border border-gold-400/60 text-parchment-100 text-sm shadow-2xl"></div>
 
     <!-- ЭКРАН 1: ЛОББИ -->
-    <section id="screen-lobby" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <section id="screen-lobby" class="screen-anim grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-7 panel rounded-2xl p-5 sm:p-6 space-y-5">
         <div>
           <label class="block text-xs uppercase tracking-wider text-gold-400/90 font-semibold mb-1.5">Ваше имя</label>
           <input id="input-name" type="text" maxlength="16" placeholder="Например, Бард Лютик"
-            class="w-full px-4 py-2.5 rounded-xl bg-wood-950 border border-gold-500/35 text-parchment-100 placeholder-parchment-200/40 focus:outline-none focus:border-gold-400" />
+            class="w-full px-4 py-2.5 rounded-xl bg-wood-950 border border-gold-500/35 text-parchment-100 placeholder-parchment-200/40 focus:outline-none focus:border-gold-400 transition" />
         </div>
 
         <div>
           <label class="block text-xs uppercase tracking-wider text-gold-400/90 font-semibold mb-2">Выбор игры</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button id="pick-bluff" onclick="selectGameType('bluff')"
-              class="text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition">
+              class="text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition hover:scale-[1.02]">
               <div class="font-bold text-gold-400 text-sm">🃏 Верю — не верю</div>
               <p class="text-[11px] text-parchment-200/75 mt-1">36 карт, под войс в Discord.</p>
             </button>
             <button id="pick-21" onclick="selectGameType('21')"
-              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition">
+              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition hover:scale-[1.02]">
               <div class="font-bold text-parchment-100 text-sm">🎯 21 (Очко)</div>
               <p class="text-[11px] text-parchment-200/75 mt-1">Набери ближе к 21 без перебора.</p>
             </button>
             <button id="pick-roulette" onclick="selectGameType('roulette')"
-              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition">
+              class="text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition hover:scale-[1.02]">
               <div class="font-bold text-parchment-100 text-sm">☠️ Рулетка</div>
               <p class="text-[11px] text-parchment-200/75 mt-1">6 карт: 5 кругов и 1 крест.</p>
             </button>
@@ -180,7 +237,7 @@
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-gold-500/20">
             <input id="input-room-code" type="text" maxlength="4" placeholder="Код комнаты (напр. AB12)"
-              class="flex-1 uppercase px-4 py-2.5 rounded-xl bg-wood-950 border border-gold-500/35 text-parchment-100 placeholder-parchment-200/40 focus:outline-none focus:border-gold-400" />
+              class="flex-1 uppercase px-4 py-2.5 rounded-xl bg-wood-950 border border-gold-500/35 text-parchment-100 placeholder-parchment-200/40 focus:outline-none focus:border-gold-400 transition" />
             <button onclick="joinOnlineRoom()" class="btn-wood px-5 py-2.5 rounded-xl font-semibold text-sm">Войти</button>
           </div>
           <div class="px-3.5 py-2 rounded-xl bg-wood-950/80 border border-gold-500/25 text-xs flex items-center gap-2">
@@ -209,7 +266,7 @@
     </section>
 
     <!-- ЭКРАН 2: ВЕРЮ — НЕ ВЕРЮ -->
-    <section id="screen-bluff" class="hidden space-y-4">
+    <section id="screen-bluff" class="hidden screen-anim space-y-4">
       <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-xs text-parchment-200/70">Верю — не верю • В стопке: <span id="b-pile-count" class="font-bold text-gold-400">0</span> карт</div>
@@ -223,7 +280,7 @@
 
       <div id="b-players-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
 
-      <div id="b-reveal-box" class="hidden panel rounded-2xl p-4 border-gold-400/60 space-y-3">
+      <div id="b-reveal-box" class="hidden screen-anim panel rounded-2xl p-4 border-gold-400/60 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div id="b-reveal-text" class="text-sm font-semibold text-parchment-100"></div>
           <div class="flex items-center gap-2">
@@ -235,7 +292,6 @@
         <div id="b-reveal-cards" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Постоянное окошко: какие карты я положил в эту стопку -->
       <div class="panel rounded-xl px-4 py-2.5 border-gold-400/40 flex flex-wrap items-center gap-2">
         <span class="text-xs uppercase tracking-wider text-gold-400/90 font-semibold">Вы положили в эту стопку:</span>
         <div id="b-my-played-cards" class="flex flex-wrap items-center gap-1.5 text-xs text-parchment-200/60">пока пусто</div>
@@ -250,7 +306,7 @@
         <div class="pt-3 border-t border-gold-500/20 flex flex-wrap items-center justify-center sm:justify-end gap-3">
           <button id="b-btn-play" onclick="playBluffCards()" class="btn-gold px-6 py-3 rounded-xl text-sm sm:text-base shadow-lg">Положить</button>
           <button id="b-btn-believe" onclick="callBluffBelieve()" class="btn-wood px-6 py-3 rounded-xl text-sm sm:text-base font-semibold">Верю</button>
-          <button id="b-btn-doubt" onclick="callBluffDoubt()" class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-crimson-600 hover:bg-crimson-700 text-white border border-red-400/40 disabled:opacity-45 disabled:cursor-not-allowed">Не верю!</button>
+          <button id="b-btn-doubt" onclick="callBluffDoubt()" class="px-6 py-3 rounded-xl text-sm sm:text-base font-bold bg-crimson-600 hover:bg-crimson-700 active:scale-95 transition text-white border border-red-400/40 disabled:opacity-45 disabled:cursor-not-allowed">Не верю!</button>
         </div>
       </div>
 
@@ -261,7 +317,7 @@
     </section>
 
     <!-- ЭКРАН 3: 21 (ОЧКО) -->
-    <section id="screen-21" class="hidden space-y-4">
+    <section id="screen-21" class="hidden screen-anim space-y-4">
       <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-xs text-parchment-200/70">21 (Очко) • В колоде: <span id="t21-deck-count" class="font-bold text-gold-400">0</span> карт</div>
@@ -288,7 +344,7 @@
     </section>
 
     <!-- ЭКРАН 4: РУССКАЯ РУЛЕТКА (6 КАРТ: 5 КРУГОВ, 1 КРАСНЫЙ КРЕСТ) -->
-    <section id="screen-roulette" class="hidden space-y-4">
+    <section id="screen-roulette" class="hidden screen-anim space-y-4">
       <div class="panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-xs text-parchment-200/70">Русская рулетка • Барабан #<span id="rr-round">1</span></div>
@@ -302,8 +358,7 @@
 
       <div id="rr-players-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
 
-      <!-- 6 карт -->
-      <div class="panel rounded-2xl p-5 sm:p-6">
+      <div id="rr-table-panel" class="panel rounded-2xl p-5 sm:p-6">
         <div id="rr-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
           <button id="rr-btn-next" onclick="sendAction({ game: 'roulette', type: 'nextDrum' })" class="hidden btn-gold px-6 py-3 rounded-xl text-sm sm:text-base">Зарядить новый барабан</button>
@@ -342,12 +397,20 @@
     let lastStateJson = '';
     let selectedIndices = [];
 
+    // Чтобы не дёргались уже открытые карты при перерисовке
+    let prevBluffHandKey = '';
+    let prevRrRevealed = [false, false, false, false, false, false];
+    let prevRrRound = 0;
+
     let state = { screen: 'lobby', gameType: 'bluff', bluff: null, t21: null, roulette: null };
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
@@ -386,8 +449,8 @@
         const btn = document.getElementById('pick-' + t);
         const active = t === type;
         btn.className = active
-          ? 'text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition'
-          : 'text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition';
+          ? 'text-left p-3.5 rounded-xl border-2 border-gold-400 bg-wood-800/90 transition hover:scale-[1.02]'
+          : 'text-left p-3.5 rounded-xl border-2 border-wood-600 bg-wood-900/70 transition hover:scale-[1.02]';
         btn.querySelector('div').className = active
           ? 'font-bold text-gold-400 text-sm'
           : 'font-bold text-parchment-100 text-sm';
@@ -413,6 +476,9 @@
       lobbyPlayers = [];
       lastStateJson = '';
       selectedIndices = [];
+      prevBluffHandKey = '';
+      prevRrRevealed = [false, false, false, false, false, false];
+      prevRrRound = 0;
       state = { screen: 'lobby', gameType: selectedGameType, bluff: null, t21: null, roulette: null };
       document.getElementById('header-room-badge').classList.add('hidden');
       setLobbyStatus('Ожидание', 'idle');
@@ -606,9 +672,9 @@
     }
 
     function cardHtml(card, opts = {}) {
-      const { selected = false, onclick = '' } = opts;
+      const { selected = false, onclick = '', animate = false, delay = 0 } = opts;
       return `
-        <div ${onclick ? `onclick="${onclick}"` : ''} class="playing-card ${card.red ? 'red' : 'black'} ${onclick ? 'clickable' : ''} ${selected ? 'selected' : ''}">
+        <div ${onclick ? `onclick="${onclick}"` : ''} ${animate ? `style="animation-delay:${delay}ms"` : ''} class="playing-card ${card.red ? 'red' : 'black'} ${onclick ? 'clickable' : ''} ${selected ? 'selected' : ''} ${animate ? 'deal-anim' : ''}">
           <div class="text-sm font-bold leading-none">${card.rank}<span class="text-xs ml-0.5">${card.suit}</span></div>
           <div class="text-2xl text-center leading-none">${card.suit}</div>
           <div class="text-sm font-bold leading-none text-right rotate-180">${card.rank}<span class="text-xs ml-0.5">${card.suit}</span></div>
@@ -632,6 +698,7 @@
       }
       players.forEach(p => sortHand(p.hand));
       selectedIndices = [];
+      prevBluffHandKey = '';
       state.screen = 'bluff';
       state.bluff = {
         players, turnIndex: 0, pile: [], pileHistory: [], lastPlay: null,
@@ -708,14 +775,22 @@
       }, 900);
     }
 
+    // При клике по карте только переключаем класс selected — НИЧЕГО не перерисовывается и не дёргается
     function toggleBluffCard(idx) {
       if (state.bluff.phase !== 'play') return;
       const pos = selectedIndices.indexOf(idx);
       if (pos !== -1) selectedIndices.splice(pos, 1);
       else if (selectedIndices.length < 4) selectedIndices.push(idx);
-      else showToast('Максимум 4 карты за ход');
-      renderBluff();
+      else return showToast('Максимум 4 карты за ход');
+
+      const cards = document.querySelectorAll('#b-my-hand .playing-card');
+      cards.forEach((el, i) => el.classList.toggle('selected', selectedIndices.includes(i)));
+      document.getElementById('b-selected-count').textContent = selectedIndices.length;
+      const cur = state.bluff.players[state.bluff.turnIndex];
+      const isMyTurn = state.bluff.phase === 'play' && cur.id === myId;
+      document.getElementById('b-btn-play').disabled = !isMyTurn || selectedIndices.length === 0;
     }
+
     function playBluffCards() {
       if (selectedIndices.length === 0) return showToast('Выберите хотя бы 1 карту');
       sendAction({ game: 'bluff', type: 'play', indices: selectedIndices });
@@ -746,7 +821,7 @@
         : '<span>пока пусто</span>';
 
       document.getElementById('b-players-grid').innerHTML = g.players.map((p, idx) => `
-        <div class="panel rounded-2xl p-3.5 ${g.phase === 'play' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''}">
+        <div class="panel rounded-2xl p-3.5 transition ${g.phase === 'play' && idx === g.turnIndex ? 'active-turn' : ''}">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="text-sm font-semibold truncate">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)} ${p.id === myId ? '<span class="text-[10px] text-gold-400">(вы)</span>' : ''}</div>
             <span class="text-xs font-bold text-gold-400 shrink-0">${p.hand.length} шт.</span>
@@ -760,7 +835,7 @@
         document.getElementById('b-reveal-text').textContent = g.phase === 'gameover'
           ? `🏆 Победил ${g.players.find(p => p.id === g.winnerId)?.name || '—'}!`
           : (g.revealInfo?.text || '');
-        document.getElementById('b-reveal-cards').innerHTML = (g.revealInfo?.cards || []).map(c => cardHtml(c)).join('');
+        document.getElementById('b-reveal-cards').innerHTML = (g.revealInfo?.cards || []).map((c, i) => cardHtml(c, { animate: true, delay: i * 55 })).join('');
         const isRev = g.phase === 'reveal';
         const canRes = isRev && (myId === g.revealInfo.callerId || isHost);
         document.getElementById('b-btn-take-loser').classList.toggle('hidden', !isRev);
@@ -773,9 +848,18 @@
       const myHand = me ? me.hand : [];
       document.getElementById('b-my-count').textContent = myHand.length;
       document.getElementById('b-selected-count').textContent = selectedIndices.length;
-      document.getElementById('b-my-hand').innerHTML = myHand.length === 0
-        ? '<div class="text-sm text-emerald-300 italic py-4">У вас не осталось карт!</div>'
-        : myHand.map((c, idx) => cardHtml(c, { selected: selectedIndices.includes(idx), onclick: `toggleBluffCard(${idx})` })).join('');
+
+      // Перерисовываем руку только если реально изменились карты (при раздаче, сбросе или доборе)
+      const handKey = myHand.map(c => c.rank + c.suit).join('|');
+      if (handKey !== prevBluffHandKey) {
+        prevBluffHandKey = handKey;
+        document.getElementById('b-my-hand').innerHTML = myHand.length === 0
+          ? '<div class="text-sm text-emerald-300 italic py-4">У вас не осталось карт!</div>'
+          : myHand.map((c, idx) => cardHtml(c, { selected: selectedIndices.includes(idx), onclick: `toggleBluffCard(${idx})` })).join('');
+      } else {
+        const cards = document.querySelectorAll('#b-my-hand .playing-card');
+        cards.forEach((el, i) => el.classList.toggle('selected', selectedIndices.includes(i)));
+      }
 
       document.getElementById('b-btn-play').disabled = !isMyTurn || selectedIndices.length === 0;
       document.getElementById('b-btn-believe').disabled = !(isMyTurn && g.lastPlay);
@@ -795,7 +879,7 @@
       const players = lobbyPlayers.map(p => ({
         id: p.id, name: p.name, isBot: p.isBot,
         hand: [deck.pop(), deck.pop()],
-        status: 'playing' // playing | stand | bust
+        status: 'playing'
       }));
       players.forEach(p => { if (score21(p.hand) > 21) p.status = 'bust'; });
       state.screen = '21';
@@ -814,9 +898,7 @@
         g.turnIndex = (g.turnIndex + 1) % g.players.length;
         tries++;
       }
-      if (g.players.every(p => p.status !== 'playing')) {
-        finish21();
-      }
+      if (g.players.every(p => p.status !== 'playing')) finish21();
     }
 
     function finish21() {
@@ -842,8 +924,7 @@
 
       if (payload.type === 'hit') {
         if (g.deck.length === 0) g.deck = createDeck36();
-        const card = g.deck.pop();
-        cur.hand.push(card);
+        cur.hand.push(g.deck.pop());
         const s = score21(cur.hand);
         if (s > 21) {
           cur.status = 'bust';
@@ -874,8 +955,7 @@
       if (!cur || !cur.isBot) return;
       clearTimeout(botTimer);
       botTimer = setTimeout(() => {
-        const s = score21(cur.hand);
-        handle21Action(cur.id, { type: s < 16 ? 'hit' : 'stand' });
+        handle21Action(cur.id, { type: score21(cur.hand) < 16 ? 'hit' : 'stand' });
       }, 850);
     }
 
@@ -894,7 +974,7 @@
         const s = score21(p.hand);
         const isWin = g.winners.includes(p.id);
         return `
-          <div class="panel rounded-2xl p-4 ${g.phase === 'playing' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''} ${isWin ? 'ring-2 ring-emerald-400' : ''}">
+          <div class="panel rounded-2xl p-4 transition ${g.phase === 'playing' && idx === g.turnIndex ? 'active-turn' : ''} ${isWin ? 'ring-2 ring-emerald-400' : ''}">
             <div class="flex items-center justify-between mb-3">
               <div class="font-semibold text-sm">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)} ${isMe ? '<span class="text-[10px] text-gold-400">(вы)</span>' : ''}</div>
               <span class="text-xs font-bold ${p.status === 'bust' ? 'text-red-400' : 'text-gold-400'}">
@@ -938,13 +1018,15 @@
     }
 
     function initRoulette() {
+      prevRrRevealed = [false, false, false, false, false, false];
+      prevRrRound = 0;
       state.screen = 'roulette';
       state.roulette = {
         round: 1,
         players: lobbyPlayers.map(p => ({ id: p.id, name: p.name, isBot: p.isBot, alive: true })),
         cards: createDrum(),
         turnIndex: 0,
-        phase: 'playing', // playing | hit | gameover
+        phase: 'playing',
         winnerId: null,
         log: ['Барабан заряжен: 5 кругов (выжил) и 1 красный крест. По очереди тяните карту!']
       };
@@ -1021,12 +1103,22 @@
         : (g.phase === 'hit' ? 'Кто-то словил крест! Заряжайте новый барабан.' : (isMyTurn ? 'Ваш ход — выберите карту!' : `Тянет: ${cur.name}`));
 
       document.getElementById('rr-players-grid').innerHTML = g.players.map((p, idx) => `
-        <div class="panel rounded-xl p-3 text-center ${g.phase === 'playing' && idx === g.turnIndex ? 'ring-2 ring-gold-400' : ''} ${!p.alive ? 'opacity-40' : ''}">
+        <div class="panel rounded-xl p-3 text-center transition ${g.phase === 'playing' && idx === g.turnIndex ? 'active-turn' : ''} ${!p.alive ? 'opacity-40 grayscale' : ''}">
           <div class="text-sm font-semibold truncate">${p.isBot ? '🤖 ' : '🧑 '}${escapeHtml(p.name)}</div>
           <div class="text-[11px] mt-1 ${p.alive ? 'text-emerald-300' : 'text-red-400 font-bold'}">${p.alive ? '◯ В игре' : '✖ Выбыл'}</div>
         </div>`).join('');
 
+      if (prevRrRound !== g.round) {
+        prevRrRound = g.round;
+        prevRrRevealed = [false, false, false, false, false, false];
+      }
+
+      let hitCrossJustNow = false;
       document.getElementById('rr-cards-grid').innerHTML = g.cards.map((c, idx) => {
+        const justFlipped = c.revealed && !prevRrRevealed[idx];
+        prevRrRevealed[idx] = c.revealed;
+        if (justFlipped && c.type === 'cross') hitCrossJustNow = true;
+
         if (!c.revealed) {
           return `<button ${!isMyTurn ? 'disabled' : ''} onclick="sendAction({ game: 'roulette', type: 'pick', index: ${idx} })" class="rr-card closed">
             <span class="text-3xl text-gold-400/80 font-bold">${idx + 1}</span>
@@ -1034,18 +1126,25 @@
           </button>`;
         }
         if (c.type === 'circle') {
-          return `<div class="rr-card safe">
+          return `<div class="rr-card safe ${justFlipped ? 'flip-safe' : ''}">
             <span class="text-5xl text-emerald-300 leading-none">◯</span>
             <span class="text-xs font-bold text-emerald-200">Выжил</span>
             <span class="text-[10px] text-emerald-100/75">${escapeHtml(c.by)}</span>
           </div>`;
         }
-        return `<div class="rr-card dead">
+        return `<div class="rr-card dead ${justFlipped ? 'flip-dead' : ''}">
           <span class="text-5xl text-red-400 leading-none font-bold">✖</span>
           <span class="text-xs font-bold text-red-200">КРЕСТ!</span>
           <span class="text-[10px] text-red-100/80">${escapeHtml(c.by)}</span>
         </div>`;
       }).join('');
+
+      if (hitCrossJustNow) {
+        const panel = document.getElementById('rr-table-panel');
+        panel.classList.remove('shake-now');
+        void panel.offsetWidth;
+        panel.classList.add('shake-now');
+      }
 
       document.getElementById('rr-btn-next').classList.toggle('hidden', g.phase !== 'hit' || !isHost);
       document.getElementById('rr-btn-restart').classList.toggle('hidden', g.phase !== 'gameover' || !isHost);
